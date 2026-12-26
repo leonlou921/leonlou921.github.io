@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhenye Lou · 娄臻烨 — AI Researcher &amp; Founder</title>
-  <meta name="description" content="Zhenye Lou, Red Bird MPhil student at HKUST(GZ), researcher at xLeaF Lab and founder of YIGOU AI. Digital character creation, motion and medical image analysis.">
+  <title>Zhenye Lou · 娄臻烨 — Multimodal Creative Agents &amp; AI4Health</title>
+  <meta name="description" content="Zhenye Lou, Red Bird MPhil student at HKUST(GZ), researcher at xLeaF Lab and founder of YIGOU AI. Multimodal creative agents, character animation, Medical AI and AI4Health.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://leonlou921.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Zhenye Lou · 娄臻烨">
-  <meta property="og:description" content="AI research on editable digital characters, motion and medical image analysis. HKUST(GZ) · xLeaF Lab · YIGOU AI.">
+  <meta property="og:description" content="Multimodal creative agents for character rigging, motion and evaluation. Earlier research in Medical AI and AI4Health. HKUST(GZ) · xLeaF Lab · YIGOU AI.">
   <meta property="og:url" content="https://leonlou921.github.io/">
   <meta property="og:image" content="https://leonlou921.github.io/assets/profile-01.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
   <script defer src="field.js"></script>
+  <script defer src="demos.js"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Zhenye Lou","alternateName":"娄臻烨","url":"https://leonlou921.github.io/","image":"https://leonlou921.github.io/assets/profile-01.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"The Hong Kong University of Science and Technology (Guangzhou)"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Sichuan University"},"sameAs":["https://scholar.google.com/citations?user=UzpvUgEAAAAJ","https://github.com/leonlou921"]}
   </script>
@@ -49,10 +50,88 @@
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4v15q6-2 10 2 4-4 10-2V4q-6-2-10 2v15"/></symbol>
     <symbol id="i-degree" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zM5 11v6q7 6 14 0v-6m3-1v7"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6.5 3h11v7a5.5 5.5 0 1 1-11 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 4v5m-5 0h10"/></symbol>
   </svg>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="yx-shell" cx=".34" cy=".19" r=".82"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.250" stop-color="#f9faff"/><stop offset="0.500" stop-color="#d8e0fb"/><stop offset="0.750" stop-color="#b1b9df"/><stop offset="1.000" stop-color="#8288b5"/></radialGradient><linearGradient id="yx-enamel" x2=".83" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.333" stop-color="#eff6ff"/><stop offset="0.667" stop-color="#b6c8e7"/><stop offset="1.000" stop-color="#8a91bf"/></linearGradient><linearGradient id="yx-shellR" x1=".88" y1="0" x2=".12" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.333" stop-color="#e7edff"/><stop offset="0.667" stop-color="#a0b1dc"/><stop offset="1.000" stop-color="#747bad"/></linearGradient><linearGradient id="yx-ink" x2=".83" y2="1"><stop offset="0.000" stop-color="#324468"/><stop offset="0.333" stop-color="#172340"/><stop offset="0.667" stop-color="#0b132c"/><stop offset="1.000" stop-color="#030923"/></linearGradient><radialGradient id="yx-face" cx=".34" cy=".19" r=".82"><stop offset="0.000" stop-color="#304677"/><stop offset="0.333" stop-color="#141e44"/><stop offset="0.667" stop-color="#0a1436"/><stop offset="1.000" stop-color="#060c26"/></radialGradient><linearGradient id="yx-glass" x2="0" y2="1"><stop offset="0.000" stop-color="#78a1e4"/><stop offset="0.333" stop-color="#3c5695"/><stop offset="0.667" stop-color="#1e2956"/><stop offset="1.000" stop-color="#0e1740"/></linearGradient><linearGradient id="yx-gold" x2=".83" y2="1"><stop offset="0.000" stop-color="#fffedd"/><stop offset="0.250" stop-color="#ffe299"/><stop offset="0.500" stop-color="#f59943"/><stop offset="0.750" stop-color="#98561d"/><stop offset="1.000" stop-color="#ffc569"/></linearGradient><radialGradient id="yx-cobalt" cx=".34" cy=".19" r=".82"><stop offset="0.000" stop-color="#70d4ff"/><stop offset="0.333" stop-color="#4975fa"/><stop offset="0.667" stop-color="#2645c8"/><stop offset="1.000" stop-color="#12238e"/></radialGradient><linearGradient id="yx-metal" x2="1" y2=".2"><stop offset="0.000" stop-color="#32396d"/><stop offset="0.200" stop-color="#7e8db9"/><stop offset="0.400" stop-color="#f8feff"/><stop offset="0.600" stop-color="#7a8aba"/><stop offset="0.800" stop-color="#54568e"/><stop offset="1.000" stop-color="#131d47"/></linearGradient><linearGradient id="yx-signal" x2="0" y2="1"><stop offset="0.000" stop-color="#f6ffff"/><stop offset="0.500" stop-color="#78fbff"/><stop offset="1.000" stop-color="#6fd6ff"/></linearGradient><linearGradient id="yx-warm" x2="0" y2="1"><stop offset="0.000" stop-color="#ffdec2"/><stop offset="0.333" stop-color="#ff9861"/><stop offset="0.667" stop-color="#ec644d"/><stop offset="1.000" stop-color="#a92b4e"/></linearGradient><linearGradient id="yx-iris" x2="0" y2="1"><stop offset="0.000" stop-color="#eaffff"/><stop offset="0.333" stop-color="#65f5ff"/><stop offset="0.667" stop-color="#4dafff"/><stop offset="1.000" stop-color="#3662ff"/></linearGradient><linearGradient id="yx-earTint" x2="0" y2="1"><stop offset="0.000" stop-color="#364473"/><stop offset="0.333" stop-color="#1f2f5b"/><stop offset="0.667" stop-color="#090e29"/><stop offset="1.000" stop-color="#0b132a"/></linearGradient>
+ <filter id="yx-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="yx-floor" x="-35%" y="-80%" width="170%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+ <g id="yx-ear">
+  <path d="M-35 12Q-48-61-29-70Q-13-76 35-9L19 21Z" fill="url(#yx-shell)" stroke="#ebf2ff" stroke-width="1.4"/>
+  <path d="M-28 1Q-36-53-26-58Q-18-62 22-8L8 13Z" fill="url(#yx-earTint)" stroke="#8897c6" stroke-width="2"/>
+  <path d="M-20-2L-24-46Q-23-50-19-45L9-10Z" fill="url(#yx-cobalt)"/>
+  <path d="M-15-7L-18-34L0-11Z" fill="#8efaff"/>
+  <path d="M-38-32Q-39-45-37-51" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M-40-23L-29-27L-28-20L-39-16Z" fill="url(#yx-gold)"/>
+ </g>
+ <g id="yx-dial">
+  <rect x="-20" y="-47" width="39" height="94" rx="18" fill="url(#yx-ink)" stroke="#4a5589" stroke-width="2"/>
+  <rect x="-17" y="-43" width="36" height="84" rx="15" fill="url(#yx-metal)"/>
+  <rect x="-19" y="-38" width="33" height="77" rx="15" fill="url(#yx-cobalt)"/>
+  <ellipse cx="-8" cy="0" rx="12" ry="30" fill="url(#yx-ink)" stroke="#707bcb"/>
+  <ellipse cx="-9" cy="0" rx="8.4" ry="24" stroke="#82f6ff" stroke-width="2" fill="none"/>
+  <path d="M-11-8V9" stroke="#e7f8ff" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <g id="yx-arm">
+  <circle r="20" fill="url(#yx-ink)" stroke="#5a6994"/>
+  <path d="M-18 10 Q-17-7 0-8 Q18-8 19 10L16 37H-15Z" fill="url(#yx-enamel)" stroke="#dae5ff"/>
+  <path d="M-16 28Q0 33 17 28L16 34Q1 40-16 34Z" fill="url(#yx-cobalt)"/>
+  <path d="M-9 28L-8 4" stroke="white" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+ </g>
+ <g id="yx-paw">
+  <circle r="16" fill="url(#yx-ink)" stroke="#586792"/>
+  <path d="M-15 5Q0 0 15 5L17 15H-17Z" fill="url(#yx-gold)"/>
+  <path d="M-18 12 Q-5 9 14 11 Q23 19 23 36 Q23 58 0 60 Q-25 60-24 37 Q-24 20-18 12Z" fill="url(#yx-shell)" stroke="#d9e4ff"/>
+  <ellipse rx="9" ry="13" cx="17" cy="30" fill="url(#yx-enamel)" transform="rotate(-21 17 30)"/>
+  <path d="M-10 43Q-9 35 0 33Q9 35 10 43Q5 49 0 46Q-6 49-10 43" fill="url(#yx-ink)"/>
+  <g fill="#394d89"><circle cx="-10" cy="29" r="3"/><circle cy="25" r="3.2"/><circle cx="10" cy="29" r="3"/></g>
+ </g>
+ <g id="yx-leg">
+  <rect x="-20" y="-12" width="40" height="44" rx="17" fill="url(#yx-ink)"/>
+  <path d="M-28 24Q-27 13-15 12L15 11Q26 11 27 30Q28 48-3 48Q-36 49-28 24Z" fill="url(#yx-cobalt)" stroke="#778aff"/>
+  <path d="M-28 26Q-22 6-9 7L14 7Q24 8 27 27Q24 39-3 40Q-31 40-28 26" fill="url(#yx-shell)"/>
+  <path d="M-21 31Q-15 33-8 32" fill="none" stroke="#768dc3" stroke-width="2" stroke-linecap="round"/>
+ </g>
+ <g id="yx-shirt">
+  <path d="M-52-4Q-62 19-58 56Q-47 88 0 86Q52 87 58 55Q60 25 49-4Z" fill="url(#yx-ink)"/>
+  <path d="M-49-5Q-62 24-52 54Q-41 77 0 76Q46 77 52 52Q60 30 48-6Z" fill="url(#yx-shell)"/>
+  <path d="M-44 19Q-33 70 9 73Q-53 75-51 23Z" fill="white" opacity=".44"/>
+  <path d="M-53 42Q-35 68-16 69M39 58Q50 54 54 46" fill="none" stroke="#7a88ad" stroke-width="1.3"/>
+  <path d="M-60-11Q0-31 60-11L57 10Q6 31-58 11Z" fill="url(#yx-cobalt)" stroke="#91aeff"/>
+  <path d="M-41 9Q-2 18 35 9" fill="none" stroke="#71bcff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-44 19Q-36 34 -30 30L-30 42L-50 34Z" fill="#7e96bf"/>
+  <circle cy="37" r="17" fill="url(#yx-metal)" stroke="#f9fbff"/>
+  <circle cy="37" r="13.7" fill="url(#yx-ink)"/>
+  <path d="M0 27Q2 36 10 37Q2 39 0 47Q-2 39-10 37Q-2 35 0 27Z" fill="#90f5ff"/>
+  <circle cy="37" r="5" filter="url(#yx-glow)" fill="#00edff"/>
+ </g>
+ <path id="yx-helmet" d="M-124 1C-124-64-84-97 0-97S124-64 124 1C125 59 88 89 0 89S-126 59-124 1Z" fill="url(#yx-shell)" stroke="#f2f7ff" stroke-width="2"/>
+ <g id="yx-bezel">
+  <path d="M-106 3C-106-50-79-65 0-65S106-50 106 3C106 49 82 70 0 70S-106 49-106 3Z" fill="url(#yx-metal)" stroke="#ebf2ff" stroke-width="1.5"/>
+  <path d="M-102 3C-102-46-76-61 0-61S102-46 102 3C102 46 79 66 0 66S-102 46-102 3Z" fill="url(#yx-face)" stroke="#22264d" stroke-width="2.2"/>
+  <path d="M-97-8C-90-51-71-55-5-56Q72-60 88-31Q61-46 4-32T-97-8" fill="url(#yx-glass)" opacity=".57"/>
+  <path d="M-89-26Q-82-47-47-50M-36-51L-20-52" stroke="#d2faff" opacity=".8" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M93 23Q88 45 62 52" stroke="#6474be" opacity=".76" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+  <path d="M-58 57Q-4 67 46 58" fill="none" stroke="#425db5" stroke-width="1.5"/>
+ </g>
+ <g id="yx-eye">
+  <rect x="-11.5" y="-20" width="23" height="40" rx="11.5" fill="#2fe9ff" opacity=".77" filter="url(#yx-glow)"/>
+  <rect x="-10" y="-19" width="20" height="38" rx="10" fill="url(#yx-iris)" stroke="#99fcff" stroke-width="1.2"/>
+  <ellipse rx="5" ry="6" cx="-2" cy="-11" fill="white"/>
+  <path d="M-6 10H6M-5 13H5M-3 16H3" fill="none" opacity=".5" stroke="#1c77e2"/>
+ </g>
+ <g id="yx-mark">
+  <path fill="url(#yx-gold)" stroke="#ffe999" stroke-width="1" d="M-11-82L-4-78L0-83L5-78L12-82L6-73H-5Z"/>
+  <path d="M-102-39Q-92-62-52-72M-50-73L-40-75" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M-75 65L-63 70M75 65L63 70" stroke="#7379b0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-24 78H24" stroke="#717fa8" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M-17 78H16" stroke="#7ee9fd" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+ <g id="yx-blush"><path d="M-69 25L-64 20M-61 25L-56 20M56 25L61 20M64 25L69 20" stroke="#ff966b" stroke-linecap="round" stroke-width="3.4"/></g>
+ <path id="yx-spark" d="M0-14Q2-2 11 0Q2 2 0 14Q-2 2-11 0Q-2-2 0-14Z" fill="currentColor"/>
+ </defs></svg>
   <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
   <header class="mast">
     <div class="wrap bar">
@@ -64,8 +143,8 @@
       </a>
       <nav class="nav-links" aria-label="Navigation" id="nav">
         <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">关于我</span></a>
-        <a href="#research"><span class="en">Projects</span><span class="zh">研究项目</span></a>
-        <a href="#spotlight"><span class="en">Spotlight</span><span class="zh">研究特写</span></a>
+        <a href="#research"><span class="en">Creative agents</span><span class="zh">创作 Agent</span></a>
+        <a href="#health">AI4Health</a>
         <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
         <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
       </nav>
@@ -86,12 +165,12 @@
           <h1 id="name"><span class="latin">Zhenye Lou<span class="period">.</span></span><span class="han" lang="zh-CN">娄臻烨</span></h1>
           <div class="intro-text">
             <div class="en">
-              <p class="lead-in">I build AI tools that turn illustrations into characters artists can edit and animate.</p>
-              <p>I founded <a href="#yigou" data-open="yigou">YIGOU AI</a> and am pursuing a Red Bird MPhil in AI at <a href="https://www.hkust-gz.edu.cn/">HKUST(GZ)</a>. I work with <a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=428">Prof. Zeke Xie</a> at <a href="https://github.com/xie-lab-ml">xLeaF Lab</a>. My earlier work focused on <a href="#spotlight">finding small tumors in MRI scans</a>.</p>
+              <p class="lead-in">I build <strong>multimodal creative agents</strong> that turn artwork, text and speech into editable, animated characters.</p>
+              <p>I founded <a href="#yigou">YIGOU AI</a> and am pursuing a Red Bird MPhil in AI at <a href="https://www.hkust-gz.edu.cn/">HKUST(GZ)</a>. I work with <a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=428">Prof. Zeke Xie</a> at <a href="https://github.com/xie-lab-ml">xLeaF Lab</a>. My earlier work focused on <a href="#health">Medical AI and AI4Health</a>.</p>
             </div>
             <div class="zh">
-              <p class="lead-in">我用 AI 帮画师把原画变成数字角色，<br class="break-lead">让角色动起来，也让细节能随时修改。</p>
-              <p>我创办了<a href="#yigou" data-open="yigou">意构 AI</a>，目前在<a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a>攻读人工智能方向的 Red Bird MPhil，在 <a href="https://github.com/xie-lab-ml">xLeaF Lab</a> 师从<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=428">谢泽柯教授</a>。此前，我主要研究如何在 <a href="#spotlight">MRI 影像中找出微小肿瘤</a>。</p>
+              <p class="lead-in">我研究<strong>多模态创作 Agent</strong>，让画师用一张原画、一句话来设计和驱动数字角色。</p>
+              <p>我创办了<a href="#yigou">意构 AI</a>，目前在<a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a>攻读人工智能方向的 Red Bird MPhil，在 <a href="https://github.com/xie-lab-ml">xLeaF Lab</a> 师从<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=428">谢泽柯教授</a>。此前，我主要研究<a href="#health">医疗人工智能（Medical AI）与 AI4Health</a>。</p>
             </div>
           </div>
           <div class="socials">
@@ -124,40 +203,263 @@
       </div>
       <button class="motion-control js-only" type="button" aria-label="Pause motion"><svg class="icon"><use href="#i-pause"/></svg></button>
     </section>
-    <div class="highlights"><div class="wrap highlights-inner">
-        <a class="highlight" href="#mets"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span><span><b>BraTS-METS 2026</b><span><span class="en">Team champion · Task 1</span><span class="zh">任务一团队冠军</span></span></span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
-        <a class="highlight" href="#spotlight"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>BMVC 2026</b><span><span class="en">MicroBT · Co-first author</span><span class="zh">MicroBT · 共同第一作者</span></span></span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
-        <a class="highlight" href="#education"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg></span><span><b>Red Bird MPhil</b><span><span class="en">Full scholarship · HKUST(GZ)</span><span class="zh">全额奖学金 · 港科大（广州）</span></span></span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
-      </div></div>
-    <section class="wrap block projects" id="research" aria-labelledby="projects-title">
-      <div class="heading">
-        <h2 id="projects-title"><svg class="icon"><use href="#i-diag"/></svg><span class="en">Character projects</span><span class="zh">数字角色项目</span></h2>
-        <a class="aside-link js-only" href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon"><use href="#i-link"/></svg></a>
+    <section class="wrap creative" id="research" aria-labelledby="projects-title">
+  <div class="ch-heading"><div><p class="cap"><span class="en">Current work</span><span class="zh">当前研究</span></p><h2 id="projects-title"><span class="en">Multimodal creative agents</span><span class="zh">多模态创作 Agent</span></h2></div>
+  <div class="jump js-only"><a href="#authoring">Prompt2Avatar</a><a href="#motion">ActWeave</a><a href="#evaluation">Live2D Bench</a></div></div>
+  <article class="studio" id="yigou" aria-labelledby="studio-title">
+   <div class="studio-copy">
+    <div class="eyeline"><span class="studio-logo" aria-hidden="true">✦</span><span class="en">Founder &amp; project lead</span><span class="zh">创始人 / 项目负责人</span></div>
+    <h3 id="studio-title"><span class="en">YIGOU AI</span><span class="zh">意构 AI</span></h3>
+    <p class="studio-slogan"><span class="en">One character across films, livestreams and conversations.</span><span class="zh">同一个角色，既能出演短片，<br>也能在直播中实时回应。</span></p>
+    <p class="studio-deck"><span class="en">I founded YIGOU AI to help artists direct one editable character with text and speech. I design how the agent plans an edit, calls animation tools and tests the result in motion.</span><span class="zh">我创办意构 AI，让画师用文字和语音指导同一个角色表演。我负责设计 Agent 如何拆解需求、调用动画工具，再用回放检查改动。</span></p>
+    <div class="cue-plan" aria-live="polite">
+     <span><span class="en">Action plan</span><span class="zh">动作规划</span></span>
+     <b data-plan="hello"><span class="en">Look up → raise paw → wave</span><span class="zh">抬眼 → 抬手 → 挥手</span></b>
+     <b data-plan="hear" hidden><span class="en">Shift gaze → tilt head → listen</span><span class="zh">转移视线 → 侧头 → 倾听</span></b>
+     <b data-plan="wink" hidden><span class="en">Tilt head → wink → smile</span><span class="zh">歪头 → 单眼眨动 → 微笑</span></b>
+    </div>
+    <a href="#yigou-notes" class="project-link detail" data-open="yigou-notes" aria-haspopup="dialog"><span class="en">Why I started YIGOU AI</span><span class="zh">为什么创办意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+   </div>
+   <div class="stage lab" data-player="director">
+     <div class="stage-tag"><i></i><span class="en">Interactive rig</span><span class="zh">交互角色示意</span></div><button type="button" class="lab-play js-only" aria-label="Pause / 暂停" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+     <svg class="theatre" viewBox="0 0 620 454" aria-hidden="true"><g transform="translate(315 213)">
+ <g transform="rotate(-17)" stroke-width="1" stroke="#bbd8ff" fill="none" stroke-opacity=".38">
+ <ellipse rx="299" ry="107"/><ellipse rx="269" ry="87" stroke-dasharray="2 7"/>
+ <g transform="translate(-287 30)" color="#d1faff"><use href="#yx-spark" fill="currentColor"/></g>
+ <circle cx="248" cy="60" r="5" fill="#f7b157"/><circle cx="-230" cy="-68" r="3.8" fill="#9dbbff"/>
+ </g>
+ <g fill="none" stroke="#b6caff" opacity=".3" transform="rotate(32)"><ellipse rx="254" ry="106" stroke-dasharray="2 7"/></g>
+ <g transform="translate(176 -120)" color="#8be2ff"><use href="#yx-spark"/></g>
+ <g transform="translate(195 -126) scale(.4)" color="#ffd1a9"><use href="#yx-spark"/></g>
+ <g transform="translate(-168 -77) scale(.6)" color="#fff"><use href="#yx-spark"/></g>
+ <g transform="translate(-195 88) scale(.7)" color="#bcacff"><use href="#yx-spark"/></g>
+ </g>
+ <ellipse cx="311" cy="419" rx="116" ry="20" fill="#243bdc" opacity=".7" filter="url(#yx-floor)"/>
+ <g stroke="#b8deff" fill="none">
+ <ellipse cx="311" cy="415" rx="151" ry="18" opacity=".26"/>
+ <ellipse cx="311" cy="415" rx="117" ry="12" opacity=".38"/>
+ </g><g transform="translate(309 279) scale(0.997)"><g class="rig" data-rig="host" stroke-linejoin="round">
+ <g class="trunk">
+  <g class="leg-l" transform="translate(-27 69) rotate(12)"><use href="#yx-leg"/></g>
+  <g class="leg-r" transform="translate(27 69) rotate(-9) scale(-1 1)"><use href="#yx-leg"/></g>
+  <use href="#yx-shirt"/><g transform="translate(-61 10)"><g class="arm-l"><use href="#yx-arm"/><g transform="translate(0 40)"><g class="paw-l"><use href="#yx-paw"/></g></g></g></g><g transform="translate(61 10)"><g class="arm-r"><use href="#yx-arm"/><g transform="translate(0 40)"><g class="paw-r"><use href="#yx-paw"/></g></g></g></g>
+ </g>
+ <g class="head" transform="translate(0 -79)">
+  <g class="ears">
+   <g transform="translate(-76 -69)"><g class="ear-l"><use href="#yx-ear"/></g></g>
+   <g transform="translate(76 -69) scale(-1 1)"><g class="ear-r"><use href="#yx-ear"/></g></g>
+  </g>
+  <g class="cranial"><use href="#yx-helmet"/><use href="#yx-mark"/></g>
+  <g class="dial-l"><use href="#yx-dial" transform="translate(-121 -3)"/></g>
+  <g class="dial-r"><use href="#yx-dial" transform="translate(121 -3) scale(-1 1)"/></g>
+  <g class="mask">
+   <use href="#yx-bezel"/>
+   <g class="expression">
+    <g transform="translate(-46 -4)"><g class="eye-l"><use href="#yx-eye"/></g><path class="wink-l" d="M-14 2Q0-13 14 2" stroke="#91f9ff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/></g>
+    <g transform="translate(46 -4)"><g class="eye-r"><use href="#yx-eye"/></g><path class="wink-r" d="M-14 2Q0-13 14 2" stroke="#91f9ff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/></g>
+    <path class="mouth" d="M-12 16Q0 32 12 16" fill="none" stroke="#a4faff" stroke-width="3.6" stroke-linecap="round"/>
+    <use href="#yx-blush"/>
+   </g>
+  </g>
+ </g>
+ </g></g></svg>
+     <div class="cues js-only" role="group" aria-label="Direct the character · 选择角色动作"><button type="button" data-cue="hello" aria-pressed="true"><span class="en">Wave hello</span><span class="zh">挥手打招呼</span></button><button type="button" data-cue="hear" aria-pressed="false"><span class="en">Listen closely</span><span class="zh">侧耳听</span></button><button type="button" data-cue="wink" aria-pressed="false"><span class="en">Give a wink</span><span class="zh">眨个眼</span></button></div>
+   </div>
+  </article>
+  <div class="labs">
+   <article id="authoring" class="project labcard">
+     <div class="technical lab" data-mode="mesh">
+   <svg class="lab-art" viewBox="0 0 430 258" aria-hidden="true">
+    <g fill="none" stroke="#759ede" stroke-width=".9"><circle cx="215" cy="135" r="113"/><circle cx="215" cy="135" r="130" stroke-dasharray="2 6"/><path d="M0 139H430M215 0V258" stroke-dasharray="4 4"/></g>
+    <g class="guides" fill="none" stroke="#4975f8" opacity=".75"><path d="M155 72L65 72 42 46H17 M308 169H369L397 200H419 M304 108L345 67H404M124 179L87 211H26"/><g fill="#f4ffff"><circle cx="17" cy="46" r="3"/><circle cx="404" cy="67" r="3"/><circle cx="26" cy="211" r="3"/><circle cx="419" cy="200" r="3"/></g></g>
+    <g transform="translate(215 219) scale(0.89)"><g class="rig" data-rig="parts" stroke-linejoin="round">
+ <g class="trunk">
+  <g class="leg-l" transform="translate(-27 69) rotate(12)"><use href="#yx-leg"/></g>
+  <g class="leg-r" transform="translate(27 69) rotate(-9) scale(-1 1)"><use href="#yx-leg"/></g>
+  <use href="#yx-shirt"/><g transform="translate(-61 10)"><g class="arm-l"><use href="#yx-arm"/><g transform="translate(0 40)"><g class="paw-l"><use href="#yx-paw"/></g></g></g></g><g transform="translate(61 10)"><g class="arm-r"><use href="#yx-arm"/><g transform="translate(0 40)"><g class="paw-r"><use href="#yx-paw"/></g></g></g></g>
+ </g>
+ <g class="head" transform="translate(0 -79)">
+  <g class="ears">
+   <g transform="translate(-76 -69)"><g class="ear-l"><use href="#yx-ear"/></g></g>
+   <g transform="translate(76 -69) scale(-1 1)"><g class="ear-r"><use href="#yx-ear"/></g></g>
+  </g>
+  <g class="cranial"><use href="#yx-helmet"/><use href="#yx-mark"/></g>
+  <g class="dial-l"><use href="#yx-dial" transform="translate(-121 -3)"/></g>
+  <g class="dial-r"><use href="#yx-dial" transform="translate(121 -3) scale(-1 1)"/></g>
+  <g class="mask">
+   <use href="#yx-bezel"/>
+   <g class="expression">
+    <g transform="translate(-46 -4)"><g class="eye-l"><use href="#yx-eye"/></g><path class="wink-l" d="M-14 2Q0-13 14 2" stroke="#91f9ff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/></g>
+    <g transform="translate(46 -4)"><g class="eye-r"><use href="#yx-eye"/></g><path class="wink-r" d="M-14 2Q0-13 14 2" stroke="#91f9ff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/></g>
+    <path class="mouth" d="M-12 16Q0 32 12 16" fill="none" stroke="#a4faff" stroke-width="3.6" stroke-linecap="round"/>
+    <use href="#yx-blush"/>
+   </g>
+  </g>
+ </g>
+ </g></g>
+    <g class="mask-grid" transform="translate(215 149) scale(.89)"><path d="M-72.00 -57.16 -54.00 -58.84 -36.00 -60.04 -18.00 -60.76 0.00 -61.00 18.00 -60.76 36.00 -60.04 54.00 -58.84 72.00 -57.16 M-96.00 -37.16 -72.00 -38.84 -48.00 -40.04 -24.00 -40.76 0.00 -41.00 24.00 -40.76 48.00 -40.04 72.00 -38.84 96.00 -37.16 M-104.00 -17.16 -78.00 -18.84 -52.00 -20.04 -26.00 -20.76 0.00 -21.00 26.00 -20.76 52.00 -20.04 78.00 -18.84 104.00 -17.16 M-108.00 -4.68 -81.00 -3.07 -54.00 -1.92 -27.00 -1.23 0.00 -1.00 27.00 -1.23 54.00 -1.92 81.00 -3.07 108.00 -4.68 M-104.00 15.32 -78.00 16.93 -52.00 18.08 -26.00 18.77 0.00 19.00 26.00 18.77 52.00 18.08 78.00 16.93 104.00 15.32 M-96.00 35.32 -72.00 36.93 -48.00 38.08 -24.00 38.77 0.00 39.00 24.00 38.77 48.00 38.08 72.00 36.93 96.00 35.32 M-72.00 55.32 -54.00 56.93 -36.00 58.08 -18.00 58.77 0.00 59.00 18.00 58.77 36.00 58.08 54.00 56.93 72.00 55.32 M-72.00 -57.16 -96.00 -37.16 -104.00 -17.16 -108.00 -4.68 -104.00 15.32 -96.00 35.32 -72.00 55.32 M-54.00 -58.84 -72.00 -38.84 -78.00 -18.84 -81.00 -3.07 -78.00 16.93 -72.00 36.93 -54.00 56.93 M-36.00 -60.04 -48.00 -40.04 -52.00 -20.04 -54.00 -1.92 -52.00 18.08 -48.00 38.08 -36.00 58.08 M-18.00 -60.76 -24.00 -40.76 -26.00 -20.76 -27.00 -1.23 -26.00 18.77 -24.00 38.77 -18.00 58.77 M0.00 -61.00 0.00 -41.00 0.00 -21.00 0.00 -1.00 0.00 19.00 0.00 39.00 0.00 59.00 M18.00 -60.76 24.00 -40.76 26.00 -20.76 27.00 -1.23 26.00 18.77 24.00 38.77 18.00 58.77 M36.00 -60.04 48.00 -40.04 52.00 -20.04 54.00 -1.92 52.00 18.08 48.00 38.08 36.00 58.08 M54.00 -58.84 72.00 -38.84 78.00 -18.84 81.00 -3.07 78.00 16.93 72.00 36.93 54.00 56.93 M72.00 -57.16 96.00 -37.16 104.00 -17.16 108.00 -4.68 104.00 15.32 96.00 35.32 72.00 55.32 M-54.00 -58.84 -96.00 -37.16 M-48.00 -40.04 -54.00 -58.84 M-18.00 -60.76 -48.00 -40.04 M0.00 -41.00 -18.00 -60.76 M18.00 -60.76 0.00 -41.00 M48.00 -40.04 18.00 -60.76 M54.00 -58.84 48.00 -40.04 M96.00 -37.16 54.00 -58.84 M-78.00 -18.84 -96.00 -37.16 M-48.00 -40.04 -78.00 -18.84 M-26.00 -20.76 -48.00 -40.04 M0.00 -41.00 -26.00 -20.76 M26.00 -20.76 0.00 -41.00 M48.00 -40.04 26.00 -20.76 M78.00 -18.84 48.00 -40.04 M96.00 -37.16 78.00 -18.84 M-78.00 -18.84 -108.00 -4.68 M-54.00 -1.92 -78.00 -18.84 M-26.00 -20.76 -54.00 -1.92 M0.00 -1.00 -26.00 -20.76 M26.00 -20.76 0.00 -1.00 M54.00 -1.92 26.00 -20.76 M78.00 -18.84 54.00 -1.92 M108.00 -4.68 78.00 -18.84 M-78.00 16.93 -108.00 -4.68 M-54.00 -1.92 -78.00 16.93 M-26.00 18.77 -54.00 -1.92 M0.00 -1.00 -26.00 18.77 M26.00 18.77 0.00 -1.00 M54.00 -1.92 26.00 18.77 M78.00 16.93 54.00 -1.92 M108.00 -4.68 78.00 16.93 M-78.00 16.93 -96.00 35.32 M-48.00 38.08 -78.00 16.93 M-26.00 18.77 -48.00 38.08 M0.00 39.00 -26.00 18.77 M26.00 18.77 0.00 39.00 M48.00 38.08 26.00 18.77 M78.00 16.93 48.00 38.08 M96.00 35.32 78.00 16.93 M-54.00 56.93 -96.00 35.32 M-48.00 38.08 -54.00 56.93 M-18.00 58.77 -48.00 38.08 M0.00 39.00 -18.00 58.77 M18.00 58.77 0.00 39.00 M48.00 38.08 18.00 58.77 M54.00 56.93 48.00 38.08 M96.00 35.32 54.00 56.93" stroke="#7bfbff" stroke-width=".76" opacity=".7" fill="none"/><path d="M-132-2H132 M0-88V77 M-46-5L0 19L46-5" fill="none" stroke="white" stroke-dasharray="4 4"/><circle cx="-110" cy="1" r="4.7" fill="#f6ffff" stroke="#017ffd" stroke-width="1.8"/><circle cx="-46" cy="-5" r="4.7" fill="#f6ffff" stroke="#017ffd" stroke-width="1.8"/><circle cx="46" cy="-5" r="4.7" fill="#f6ffff" stroke="#017ffd" stroke-width="1.8"/><circle cx="0" cy="19" r="4.7" fill="#f6ffff" stroke="#017ffd" stroke-width="1.8"/><circle cx="110" cy="1" r="4.7" fill="#f6ffff" stroke="#017ffd" stroke-width="1.8"/><circle cx="0" cy="62" r="4.7" fill="#f6ffff" stroke="#017ffd" stroke-width="1.8"/></g>
+   </svg>
+   <div class="drag-signal js-only"><span class="en">↔ Drag</span><span class="zh">↔ 拖动</span></div>
+   <input id="yaw" class="js-only" aria-label="Head turn · 左右转头" min="-28" max="28" step="1" value="0" type="range">
+   <div class="switch js-only" role="group" aria-label="View · 查看图层"><button type="button" data-rigview="art" aria-pressed="false"><span class="en">Artwork</span><span class="zh">原画</span></button><button type="button" data-rigview="mesh" aria-pressed="true"><span class="en">Rigging</span><span class="zh">绑定网格</span></button><button type="button" data-rigview="parts" aria-pressed="false"><span class="en">Layers</span><span class="zh">图层拆解</span></button></div>
+  </div>
+     <div class="lab-body">
+       <p class="chapter"><b>01</b> / <span class="en">Rigging</span><span class="zh">角色建模</span></p><h3>Prompt2Avatar</h3>
+       <p class="description"><span class="en">Drag to turn the head or pull the rig apart. The agent works back from a motion to plan hidden artwork, meshes and controls for Live2D or Spine.</span><span class="zh">左右拖动让角色转头，再拆开图层。建模 Agent 会从目标动作倒推原画如何拆层、何处需要补画，进而规划网格和绑定。</span></p>
+       <a href="#authoring-notes" class="project-link detail" data-open="authoring-notes" aria-haspopup="dialog"><span class="en">Explore the rigging agent</span><span class="zh">查看建模流程</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+     </div>
+   </article>
+   <article id="motion" class="project labcard">
+     <div class="speech lab" data-player="speech" data-turn="speak">
+    <div class="stage-tag"><i></i><span class="en">Speech cue</span><span class="zh">语音示意</span></div><button type="button" class="lab-play js-only" aria-label="Pause / 暂停" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <svg class="lab-art" viewBox="0 0 430 258" aria-hidden="true">
+     <g fill="none" stroke="#ffd9a0" stroke-width=".9" opacity=".46">
+      <ellipse cx="215" cy="109" rx="151" ry="65" transform="rotate(18 215 109)"/><ellipse cx="215" cy="109" rx="162" ry="70" transform="rotate(18 215 109)" stroke-dasharray="2 6"/>
+      <circle cx="215" cy="107" r="100"/>
+     </g>
+     <g class="sound-waves" stroke="#ffdda7" stroke-width="3" fill="none" stroke-linecap="round"><path d="M312 78Q324 90 312 102M321 70Q341 90 321 110M331 62Q359 90 331 118"/></g>
+     <g transform="translate(213 132) scale(0.488)"><g class="rig" data-rig="speaker" stroke-linejoin="round">
+ <g class="trunk">
+  <g class="leg-l" transform="translate(-27 69) rotate(12)"><use href="#yx-leg"/></g>
+  <g class="leg-r" transform="translate(27 69) rotate(-9) scale(-1 1)"><use href="#yx-leg"/></g>
+  <use href="#yx-shirt"/><g transform="translate(-61 10)"><g class="arm-l"><use href="#yx-arm"/><g transform="translate(0 40)"><g class="paw-l"><use href="#yx-paw"/></g></g></g></g><g transform="translate(61 10)"><g class="arm-r"><use href="#yx-arm"/><g transform="translate(0 40)"><g class="paw-r"><use href="#yx-paw"/></g></g></g></g>
+ </g>
+ <g class="head" transform="translate(0 -79)">
+  <g class="ears">
+   <g transform="translate(-76 -69)"><g class="ear-l"><use href="#yx-ear"/></g></g>
+   <g transform="translate(76 -69) scale(-1 1)"><g class="ear-r"><use href="#yx-ear"/></g></g>
+  </g>
+  <g class="cranial"><use href="#yx-helmet"/><use href="#yx-mark"/></g>
+  <g class="dial-l"><use href="#yx-dial" transform="translate(-121 -3)"/></g>
+  <g class="dial-r"><use href="#yx-dial" transform="translate(121 -3) scale(-1 1)"/></g>
+  <g class="mask">
+   <use href="#yx-bezel"/>
+   <g class="expression">
+    <g transform="translate(-46 -4)"><g class="eye-l"><use href="#yx-eye"/></g><path class="wink-l" d="M-14 2Q0-13 14 2" stroke="#91f9ff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/></g>
+    <g transform="translate(46 -4)"><g class="eye-r"><use href="#yx-eye"/></g><path class="wink-r" d="M-14 2Q0-13 14 2" stroke="#91f9ff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/></g>
+    <path class="mouth" d="M-12 16Q0 32 12 16" fill="none" stroke="#a4faff" stroke-width="3.6" stroke-linecap="round"/>
+    <use href="#yx-blush"/>
+   </g>
+  </g>
+ </g>
+ </g></g>
+     <rect y="190" width="430" height="68" fill="#231830" opacity=".9"/>
+     <g class="bars" stroke="#ffd29b" stroke-width="2.6" stroke-linecap="round"><path d="M25.0 217.0v6.0"/><path d="M30.2 208.9v22.2"/><path d="M35.4 202.8v34.5"/><path d="M40.6 200.1v39.9"/><path d="M45.8 201.1v37.7"/><path d="M51.0 205.3v29.3"/><path d="M56.2 211.1v17.9"/><path d="M61.4 216.4v7.1"/><path d="M66.6 214.1v11.7"/><path d="M71.8 213.6v12.8"/><path d="M77.0 215.9v8.1"/><path d="M82.2 213.8v12.4"/><path d="M87.4 209.0v21.9"/><path d="M92.6 205.2v29.6"/><path d="M97.8 203.3v33.4"/><path d="M103.0 203.7v32.7"/><path d="M108.2 205.9v28.1"/><path d="M113.4 209.3v21.4"/><path d="M118.6 212.8v14.5"/><path d="M123.8 215.7v8.7"/><path d="M129.0 216.3v7.5"/><path d="M134.2 214.9v10.2"/><path d="M139.4 213.7v12.5"/><path d="M144.6 212.4v15.1"/><path d="M149.8 210.8v18.3"/><path d="M155.0 209.1v21.7"/><path d="M160.2 207.9v24.2"/><path d="M165.4 207.7v24.6"/><path d="M170.6 208.9v22.3"/><path d="M175.8 211.2v17.5"/><path d="M181.0 214.2v11.7"/><path d="M186.2 216.6v6.7"/><path d="M191.4 216.4v7.1"/><path d="M196.6 216.3v7.4"/><path d="M201.8 212.9v14.2"/><path d="M207.0 208.2v23.7"/><path d="M212.2 218.0v4.0"/><path d="M217.4 217.7v4.7"/><path d="M222.6 217.7v4.7"/><path d="M227.8 218.1v3.8"/><path d="M233.0 218.9v2.3"/><path d="M238.2 219.5v1.1"/><path d="M243.4 218.6v2.9"/><path d="M248.6 202.7v34.6"/><path d="M253.8 201.1v37.9"/><path d="M259.0 203.2v33.6"/><path d="M264.2 208.2v23.5"/><path d="M269.4 214.5v11.1"/><path d="M274.6 214.2v11.6"/><path d="M279.8 211.4v17.3"/><path d="M285.0 212.0v16.1"/><path d="M290.2 215.8v8.5"/><path d="M295.4 212.4v15.2"/><path d="M300.6 206.2v27.5"/><path d="M305.8 201.5v36.9"/><path d="M311.0 199.5v41.0"/><path d="M316.2 200.5v39.0"/><path d="M321.4 204.1v31.8"/><path d="M326.6 209.1v21.8"/><path d="M331.8 214.2v11.6"/><path d="M337.0 215.8v8.5"/><path d="M342.2 213.4v13.2"/><path d="M347.4 212.6v14.8"/><path d="M352.6 212.9v14.3"/><path d="M357.8 213.4v13.1"/><path d="M363.0 213.7v12.6"/><path d="M368.2 213.4v13.2"/><path d="M373.4 212.7v14.5"/><path d="M378.6 212.1v15.8"/><path d="M383.8 211.9v16.1"/><path d="M389.0 212.4v15.2"/><path d="M394.2 213.3v13.4"/><path d="M399.4 214.1v11.9"/><path d="M404.6 214.0v12.1"/></g>
+     <path class="sound-marker" d="M0 195V247" stroke="white" stroke-width="1.8"/>
+    </svg>
+    <div class="switch js-only" role="group" aria-label="Turn · 对话状态"><button type="button" data-turn="speak" aria-pressed="true"><span class="en">Speak</span><span class="zh">说话</span></button><button type="button" data-turn="listen" aria-pressed="false"><span class="en">Interrupt</span><span class="zh">打断</span></button><button type="button" data-turn="resume" aria-pressed="false"><span class="en">Resume</span><span class="zh">接续</span></button></div>
+  </div>
+     <div class="lab-body">
+       <p class="chapter"><b>02</b> / <span class="en">Performance</span><span class="zh">动作生成</span></p><h3>ActWeave</h3>
+       <p class="description"><span class="en">Interrupt the character mid-sentence. I study how it can turn to listen and pick up the conversation from its current pose across three animation engines.</span><span class="zh">试着在角色说话时打断它。我研究如何让角色从当前姿态转入倾听，再自然接话，并让同一动作适配三种引擎。</span></p>
+       <a href="#motion-notes" class="project-link detail" data-open="motion-notes" aria-haspopup="dialog"><span class="en">Explore motion mapping</span><span class="zh">查看动作映射</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+     </div>
+   </article>
+   <article id="evaluation" class="project labcard">
+     <div class="timing lab" data-player="bench">
+    <button type="button" class="lab-play js-only" aria-label="Pause / 暂停" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button><svg class="lab-art" viewBox="0 0 430 258" aria-hidden="true">
+    <g class="timed-eye ref" transform="translate(117 89)">
+   <path fill="none" stroke="#b6a3dd" opacity=".52" stroke-width="1.3" stroke-dasharray="3 5" d="M-72 0Q0-80 72 0Q0 74-72 0Z"/>
+   <clipPath id="open-ref"><path class="aperture" d="M-72 0Q0-72 72 0Q0 62-72 0Z"/></clipPath>
+   <g class="iris" clip-path="url(#open-ref)">
+    <path fill="#f7f4ff" d="M-68 0Q0-68 68 0Q0 62-68 0Z"/>
+    <circle r="31" fill="url(#yx-cobalt)" stroke="#29244e" stroke-width="3"/><circle r="21" fill="#101038"/>
+    <path d="M-22 12Q0 38 23 8" stroke="#88fcff" stroke-width="2.5" fill="none"/>
+    <circle cx="-11" cy="-13" r="8" fill="white"/><circle cx="10" cy="10" r="4" fill="#9aebff"/>
+   </g>
+   <path class="lid" fill="none" stroke="#77f7ec" stroke-width="3.6" d="M-72 0Q0-80 72 0Q0-77-72 0"/>
+   <circle r="4.6" cx="-72" fill="white"/><circle r="4.6" cx="72" fill="white"/>
+  </g><g class="timed-eye probe" transform="translate(313 89)">
+   <path fill="none" stroke="#b6a3dd" opacity=".52" stroke-width="1.3" stroke-dasharray="3 5" d="M-72 0Q0-80 72 0Q0 74-72 0Z"/>
+   <clipPath id="open-probe"><path class="aperture" d="M-72 0Q0-72 72 0Q0 62-72 0Z"/></clipPath>
+   <g class="iris" clip-path="url(#open-probe)">
+    <path fill="#f7f4ff" d="M-68 0Q0-68 68 0Q0 62-68 0Z"/>
+    <circle r="31" fill="url(#yx-cobalt)" stroke="#29244e" stroke-width="3"/><circle r="21" fill="#101038"/>
+    <path d="M-22 12Q0 38 23 8" stroke="#88fcff" stroke-width="2.5" fill="none"/>
+    <circle cx="-11" cy="-13" r="8" fill="white"/><circle cx="10" cy="10" r="4" fill="#9aebff"/>
+   </g>
+   <path class="lid" fill="none" stroke="#f9b3ff" stroke-width="3.6" d="M-72 0Q0-80 72 0Q0-77-72 0"/>
+   <circle r="4.6" cx="-72" fill="white"/><circle r="4.6" cx="72" fill="white"/>
+  </g>
+    <g fill="none" stroke="#a5a0cd" stroke-width="1" opacity=".35">
+     <path d="M34 164H396M34 193H396M34 222H396 M34 154V235M124 154V235M215 154V235M306 154V235M396 154V235" stroke-dasharray="3 4"/>
+    </g>
+    <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+     <path class="ref-path" stroke-width="3.3" stroke="#77f7ec"/><path class="probe-path" stroke-width="3.2" stroke="#f9b3ff"/>
+     <path class="scan" stroke="white" stroke-width="1.4" d="M0 153V232"/>
+     <circle class="ref-point" r="4" fill="#77f7ec"/><circle class="probe-point" r="4" fill="#f9b3ff"/>
+    </g></svg>
+    <div class="pair-labels"><span><span class="en">Artist</span><span class="zh">作者工程</span></span><span><span class="en">Candidate</span><span class="zh">候选工程</span></span></div>
+    <label class="delay js-only"><span><span class="en">Delay</span><span class="zh">延迟</span></span><input type="range" min="0" max="8" step="1" value="4" id="phase" aria-label="Frame delay · 延迟帧数"><output for="phase"><b>4</b> <span class="en">frames</span><span class="zh">帧</span></output></label>
+  </div>
+     <div class="lab-body">
+       <p class="chapter"><b>03</b> / <span class="en">Evaluation</span><span class="zh">配对评测</span></p><h3>Live2D Bench</h3>
+       <p class="description"><span class="en">Drag the delay to compare two blinks. My internal benchmark uses 25 measures across five dimensions to trace defects to a control, a mesh or a frame.</span><span class="zh">拖动滑块，观察两次眨眼的时间差。我设计了覆盖五个维度的 25 项指标，追查控制、网格和时序问题。</span></p>
+       <a href="#evaluation-notes" class="project-link detail" data-open="evaluation-notes" aria-haspopup="dialog"><span class="en">Explore the protocol</span><span class="zh">查看评测协议</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+     </div>
+   </article>
+  </div>
+  <div class="demo-note"><span class="en">Interactive illustrations use a scripted character and example timing values.</span><span class="zh">以上交互用脚本驱动的原创角色说明工作原理，动作和时差仅用于演示。</span></div>
+ </section>
+    <section class="wrap health" id="health" aria-labelledby="health-title">
+   <div class="ch-heading"><div><p class="cap"><span class="en">Earlier research</span><span class="zh">早期研究</span></p><h2 id="health-title">Medical AI &amp; AI4Health</h2></div>
+    <div class="jump"><a href="#her-seg">HER-Seg</a><a href="#nusegdg">NuSegDG</a><a href="#spotlight">MicroBT</a></div></div>
+   <div class="study-grid"><article class="med-study her" id="her-seg" data-study="her" aria-label="HER-Seg">
+    <div class="study-meta">Medical Image Analysis <span>/</span> <span class="en">Second author</span><span class="zh">第二作者</span></div>
+    <h3>HER-Seg</h3>
+    <p class="medical-copy"><span class="en">How can high-resolution images fit in GPU memory? We filter less informative tokens and decode across scales. At 1,024 × 1,024, the paper reports 0.59 GB of training memory per image and 9.39 GFLOPs for inference.</span><span class="zh">我们用分阶段筛选和跨尺度解码降低高分辨率分割的开销。处理一张 1,024 × 1,024 图像时，论文报告的训练显存为 0.59 GB，推理计算量为 9.39 GFLOPs。</span></p>
+    <div class="experiment">
+      <div class="instrument">
+        <div class="samples"><label class="choose js-only"><select aria-label="Image modality · 影像类型" id="modality"><option value="0">Dermoscopy</option><option value="1">Chest X-ray</option><option value="2" selected>Fundus</option><option value="3">Ultrasound</option><option value="4">Microscopy</option></select><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></label></div>
+        <div class="measure js-only" role="group" aria-label="Comparison · 对照方法"><button type="button" data-approach="her" aria-pressed="true"><span class="en">HER-Seg</span><span class="zh">HER-Seg</span></button><button type="button" data-approach="unet" aria-pressed="false"><span class="en">nnUNet</span><span class="zh">nnUNet</span></button></div>
       </div>
-      <div class="project-grid">
-        <article class="project">
-          <a class="project-link" href="#authoring" data-open="authoring" aria-haspopup="dialog">
-            <div class="cover"><img src="assets/authoring.webp" alt="" width="1050" height="591" decoding="async"></div>
-            <div class="tagline"><span>01</span> / <span class="en">Rigging agent</span><span class="zh">建模智能体</span></div><h3>Prompt2Avatar<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></h3>
-          </a>
-          <p><span class="en">An agent that plans layers, meshes and controls for an editable Live2D or Spine rig from a single illustration.</span><span class="zh">让智能体拆解一张原画，规划图层、网格和绑定，目标是交付画师能继续修改的 Live2D 或 Spine 工程。</span></p>
-        </article>
-        <article class="project">
-          <a class="project-link" href="#motion" data-open="motion" aria-haspopup="dialog">
-            <div class="cover"><img src="assets/motion.webp" alt="" width="1050" height="591" decoding="async"></div>
-            <div class="tagline"><span>02</span> / <span class="en">Speech to motion</span><span class="zh">语音与动作</span></div><h3>ActWeave<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></h3>
-          </a>
-          <p><span class="en">How a character can pause, listen and resume a gesture across Live2D, Spine and Blender.</span><span class="zh">把倾听、回应、被打断时的动作意图，映射到 Live2D、Spine 和 Blender 中不同角色的控制项。</span></p>
-        </article>
-        <article class="project">
-          <a class="project-link" href="#evaluation" data-open="evaluation" aria-haspopup="dialog">
-            <div class="cover"><img src="assets/evaluation.webp" alt="" width="1050" height="591" decoding="async"></div>
-            <div class="tagline"><span>03</span> / <span class="en">Rig evaluation</span><span class="zh">工程评测</span></div><h3>Live2D Bench<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></h3>
-          </a>
-          <p><span class="en">An internal benchmark with 25 measures for comparing an artist’s rig with a generated one, frame by frame.</span><span class="zh">以 25 项指标配对评测作者工程和生成工程，逐帧定位控制失效、形变异常和动作延迟。</span></p>
-        </article>
+      <div class="specimens" aria-live="polite" aria-atomic="true">
+        <div><i aria-hidden="true"></i><span><span class="en">Input</span><span class="zh">输入图像</span></span></div>
+        <div><i aria-hidden="true"></i><span class="method">HER-Seg</span></div>
+        <div><i aria-hidden="true"></i><span><span class="en">Reference</span><span class="zh">人工标注</span></span></div>
       </div>
-    </section>
+      <div class="readout">
+        <div><span><span class="en">Test set</span><span class="zh">测试集</span></span><b class="dataset">REFUGE</b></div>
+        <div><span class="metric">Dice ↑</span><b class="score">89.81%</b></div>
+        <div><span class="metric2">mIoU ↑</span><b class="score2">81.84%</b></div>
+      </div>
+    </div>
+    <p class="study-caption"><span class="en">Fig. 4 &amp; Table I · Switch the model to compare its mask with the annotation. Scores are for the selected dataset.</span><span class="zh">图 4 与表 I · 切换模型，对照预测与标注。数值为所选数据集的整体结果。</span></p>
+    <div class="study-links">
+      <a href="https://doi.org/10.1016/j.media.2026.104409"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://github.com/xq141839/HER-Seg"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+      <a class="data-src" href="https://arxiv.org/pdf/2504.06205v2#page=6"><span class="en">Tables</span><span class="zh">数据表</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a class="figure-src" href="assets/her-seg-fig4.webp" target="_blank" rel="noopener"><span class="en">Full figure</span><span class="zh">完整原图</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
+    </div>
+   </article><article class="med-study nu" id="nusegdg" data-study="nu" aria-label="NuSegDG">
+    <div class="study-meta">Knowledge-Based Systems <span>/</span> <span class="en">Co-first author</span><span class="zh">共同第一作者</span></div>
+    <h3>NuSegDG</h3>
+    <p class="medical-copy"><span class="en">Can a model separate nuclei in tissue it has never seen? We adapted SAM with a point-based Gaussian prompt and a two-stage decoder that separates foreground pixels into individual nuclei.</span><span class="zh">组织和染色条件变了，模型还能分清相邻的细胞核吗？我们为 SAM 设计单点高斯提示，用两阶段解码器先找出细胞核区域，再分开每一个细胞核。</span></p>
+    <div class="experiment">
+      <div class="instrument">
+        <div class="samples"><label class="choose js-only"><select aria-label="Held-out dataset · 测试数据集" id="domain"><option value="0">DSB-2018</option><option value="1" selected>MoNuSeg-2018</option><option value="2">TNBC</option><option value="3">CryoNuSeg</option></select><svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></label></div>
+        <div class="measure js-only" role="group" aria-label="Mask type · 分割任务"><button type="button" data-task="instance" aria-pressed="true"><span class="en">Instance</span><span class="zh">实例</span></button><button type="button" data-task="semantic" aria-pressed="false"><span class="en">Semantic</span><span class="zh">语义</span></button></div>
+      </div>
+      <div class="specimens" aria-live="polite" aria-atomic="true">
+        <div><i aria-hidden="true"></i><span><span class="en">Input</span><span class="zh">输入图像</span></span></div>
+        <div><i aria-hidden="true"></i><span class="method">NuSegDG</span></div>
+        <div><i aria-hidden="true"></i><span><span class="en">Reference</span><span class="zh">人工标注</span></span></div>
+      </div>
+      <div class="readout">
+        <div><span><span class="en">Test set</span><span class="zh">测试集</span></span><b class="dataset">MoNuSeg-2018</b></div>
+        <div><span class="metric">PQ ↑</span><b class="score">54.63%</b></div>
+        <div><span class="metric2">AJI ↑</span><b class="score2">58.18%</b></div>
+      </div>
+    </div>
+    <p class="study-caption"><span class="en">Figs. 2–3 &amp; Tables 2, 4 · Scores are for a held-out domain. The two tasks use different examples and metrics.</span><span class="zh">图 2、3 与表 2、4 · 指标来自未参与训练的目标域。两项任务各用对应的样例和指标。</span></p>
+    <div class="study-links">
+      <a href="https://doi.org/10.1016/j.knosys.2025.113641"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://github.com/xq141839/NuSegDG"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="en">Code</span><span class="zh">代码</span></a>
+      <a class="data-src" href="https://arxiv.org/pdf/2408.11787v3#page=9"><span class="en">Tables</span><span class="zh">数据表</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a class="figure-src" href="assets/nusegdg-fig3.webp" target="_blank" rel="noopener"><span class="en">Full figure</span><span class="zh">完整原图</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
+    </div>
+   </article></div>
+  </section>
     <section class="wrap spotlight" id="spotlight" aria-labelledby="focus-name">
       <div class="spot-ink">
         <div class="feature-copy">
@@ -214,7 +516,7 @@
             <h3><a href="https://bmvc2026.bmva.org/proceedings/papers/paper_00175/">MicroBT: Centroid-Guided Synergistic Learning for Multi-Modal Micro Brain Tumor Segmentation and Counting</a></h3>
             <p class="one-liner"><span class="en">A predicted center ties each lesion to both the segmentation mask and the tumor count.</span><span class="zh">用预测质心将每处病灶的分割结果与计数对应起来，关注容易漏掉的微小病灶。</span></p>
             <p class="authors"><b>Zhenye Lou</b>, Qing Xu, Stefanie Thust, Dorothee P. Auer, Zhen Chen, Wenting Duan</p>
-            <div class="paper-links"><a class="" href="https://bmvc2026.bmva.org/proceedings/papers/paper_00175/"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2611.13912">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/leonlou921/MicroBT"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <div class="paper-links"><a class="see-fig" href="#spotlight"><span class="en">Explore results</span><span class="zh">交互对照</span><svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a><a class="" href="https://bmvc2026.bmva.org/proceedings/papers/paper_00175/"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2611.13912">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/leonlou921/MicroBT"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
             <template>@inproceedings{Lou2026MicroBT,
   title = {{MicroBT: Centroid-Guided Synergistic Learning for Multi-Modal Micro Brain Tumor Segmentation and Counting}},
   author = {Zhenye Lou and Qing Xu and Stefanie Thust and Dorothee P. Auer and Zhen Chen and Wenting Duan},
@@ -245,9 +547,9 @@
           <div class="venue"><span>Medical Image Analysis</span> <span class="yr">2026</span><small><span class="en">Online 2026 · Vol. 116, 2027</span><span class="zh">2026 年在线发表 · 2027 年第 116 卷</span></small></div>
           <div class="paper-main">
             <h3><a href="https://doi.org/10.1016/j.media.2026.104409">HER-Seg: Holistically efficient segmentation for high-resolution medical images</a></h3>
-            <p class="one-liner"><span class="en">How can a network retain fine detail without paying the full computational cost of high-resolution segmentation?</span><span class="zh">面向高分辨率医学影像，研究如何在保留局部细节的同时降低分割的计算开销。</span></p>
+            <p class="one-liner"><span class="en">A gated encoder and a cross-scale decoder reduce the memory and computation needed to segment high-resolution images.</span><span class="zh">面向高分辨率医学影像，研究如何在保留局部细节的同时降低分割的计算开销。</span></p>
             <p class="authors">Qing Xu, <b>Zhenye Lou</b>, Chenxin Li, Yue Li, Xiangjian He, Fiseha Berhanu Tesema, Rong Qu, Wenting Duan, Zhen Chen</p><p class="alias"><span class="en">Originally circulated as HRMedSeg</span><span class="zh">早期预印本名为 HRMedSeg</span></p>
-            <div class="paper-links"><a class="" href="https://doi.org/10.1016/j.media.2026.104409"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2504.06205">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/xq141839/HER-Seg"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <div class="paper-links"><a class="see-fig" href="#her-seg"><span class="en">Explore results</span><span class="zh">交互对照</span><svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a><a class="" href="https://doi.org/10.1016/j.media.2026.104409"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2504.06205">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/xq141839/HER-Seg"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
             <template>@article{Xu2027HERSeg,
   title = {{HER-Seg: Holistically efficient segmentation for high-resolution medical images}},
   author = {Qing Xu and Zhenye Lou and Chenxin Li and Yue Li and Xiangjian He and Fiseha Berhanu Tesema and Rong Qu and Wenting Duan and Zhen Chen},
@@ -266,7 +568,7 @@
             <h3><a href="https://doi.org/10.1016/j.knosys.2025.113641">NuSegDG: Integration of heterogeneous space and Gaussian kernel for domain-generalized nuclei segmentation</a></h3>
             <p class="one-liner"><span class="en">A Gaussian prompt and lightweight adapters help SAM segment nuclei across tissue types and stains.</span><span class="zh">用高斯提示和轻量适配器，让 SAM 适应不同组织和染色条件下的细胞核分割。</span></p>
             <p class="authors"><b>Zhenye Lou</b>, Qing Xu, Zekun Jiang, Xiangjian He, Chenxin Li, Zhen Chen, Yi Wang, Maggie M. He, Wenting Duan</p>
-            <div class="paper-links"><a class="" href="https://doi.org/10.1016/j.knosys.2025.113641"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/xq141839/NuSegDG"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <div class="paper-links"><a class="see-fig" href="#nusegdg"><span class="en">Explore results</span><span class="zh">交互对照</span><svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a><a href="https://arxiv.org/abs/2408.11787">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://doi.org/10.1016/j.knosys.2025.113641"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/xq141839/NuSegDG"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
             <template>@article{Lou2025NuSegDG,
   title = {{NuSegDG: Integration of heterogeneous space and Gaussian kernel for domain-generalized nuclei segmentation}},
   author = {Zhenye Lou and Qing Xu and Zekun Jiang and Xiangjian He and Chenxin Li and Zhen Chen and Yi Wang and Maggie M. He and Wenting Duan},
@@ -353,6 +655,11 @@
       </div>
       <button class="more js-only" type="button"><span class="en">Show all publications</span><span class="zh">查看全部论文</span><svg class="icon"><use href="#i-plus"/></svg></button>
     </section>
+        <div class="highlights"><div class="wrap highlights-inner">
+        <a class="highlight" href="#mets"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span><span><b>BraTS-METS 2026</b><span><span class="en">Team champion · Task 1</span><span class="zh">任务一团队冠军</span></span></span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+        <a class="highlight" href="#spotlight"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>BMVC 2026</b><span><span class="en">MicroBT · Co-first author</span><span class="zh">MicroBT · 共同第一作者</span></span></span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+        <a class="highlight" href="#education"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg></span><span><b>Red Bird MPhil</b><span><span class="en">Full scholarship · HKUST(GZ)</span><span class="zh">全额奖学金 · 港科大（广州）</span></span></span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a>
+      </div></div>
     <section class="wrap block" id="experience" aria-labelledby="experience-title">
       <div class="heading">
         <h2 id="experience-title"><svg class="icon"><use href="#i-diag"/></svg><span class="en">Experience</span><span class="zh">教育与经历</span></h2>
@@ -402,8 +709,8 @@
     <div class="wrap">
       <div class="foot-top">
         <div><h2><span class="en">Get in touch</span><span class="zh">联系我</span></h2>
-          <p class="en">Working on character tools, motion generation or medical vision? I’d love to hear from you.</p>
-          <p class="zh">如果你也在做角色创作工具、动作生成或医学影像研究，欢迎来信交流。</p>
+          <p class="en">I’d love to hear from people building creative agents, animation tools or AI for health.</p>
+          <p class="zh">如果你也在做创作 Agent、动画工具或医疗人工智能，欢迎来信交流。</p>
         </div>
         <a href="mailto:zhenye.lou@outlook.com">zhenye.lou@outlook.com <svg class="icon"><use href="#i-link"/></svg></a>
       </div>
@@ -428,17 +735,17 @@
     <h2 id="cite-title">BibTeX</h2><pre tabindex="0"></pre>
     <button class="copy" type="button"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
   </dialog>
-  <dialog id="yigou" class="read project-note" aria-labelledby="yigou-title">
+  <dialog id="yigou-notes" class="read project-note" aria-labelledby="yigou-title">
     <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <article>
       <div class="kicker"><span class="en">Founder &amp; Project Lead</span><span class="zh">意构 AI · 创始人 / 项目负责人</span></div><h2 id="yigou-title">YIGOU AI</h2>
       
       <h3><span class="en">A character artists can keep editing</span><span class="zh">让画师能一直修改同一个角色</span></h3>
       <p><span class="en">Imagine an illustrator changes a character’s hairstyle after the first episode. How much work should it take to bring that change into a short film, a livestream and a conversation with a player?</span><span class="zh">第一集做完后，画师想给主角换个发型。短片、直播和游戏对话里都用到了这个角色，要改动多少地方？</span></p><p><span class="en">I founded YIGOU AI around that question. I design tools that keep artwork, rigging and motion controls together so that a production team can revise a character locally and reuse the asset in the next scene.</span><span class="zh">我创办意构 AI，希望制作团队能在同一份角色工程上局部改稿，把更新后的外观、绑定和动作控制带到下一场戏。</span></p><p><span class="en">My work spans three parts of the process. Prompt2Avatar plans an editable rig, ActWeave maps speech and gestures to the rig, and our internal Live2D Bench checks how the result moves against an artist’s reference.</span><span class="zh">我负责整套工具的产品与技术设计。Prompt2Avatar 规划可编辑的角色绑定，ActWeave 把语音和动作映射到角色上，内部评测工具 Live2D Bench 则对照画师的原生工程检查表演效果。</span></p>
-      <div class="related"><a href="#authoring" data-open="authoring">Prompt2Avatar<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="#motion" data-open="motion">ActWeave<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="#evaluation" data-open="evaluation">Live2D Bench<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+      <div class="related"><a href="#authoring" data-jump="authoring">Prompt2Avatar<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="#motion" data-jump="motion">ActWeave<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="#evaluation" data-jump="evaluation">Live2D Bench<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
     </article>
   </dialog>
-  <dialog id="authoring" class="read project-note" aria-labelledby="authoring-title">
+  <dialog id="authoring-notes" class="read project-note" aria-labelledby="authoring-title">
     <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <article>
       <div class="kicker"><span class="en">Editable character rigs</span><span class="zh">可编辑角色建模</span></div><h2 id="authoring-title">Prompt2Avatar</h2>
@@ -446,10 +753,10 @@
       <h3><span class="en">What happens when the character turns?</span><span class="zh">角色转头时，头发后面有什么？</span></h3>
       <p><span class="en">A frontal drawing may leave part of the face unpainted behind a lock of hair. Turn the head and that gap becomes visible. I designed Prompt2Avatar to work back from the motion an artist wants to the parts the drawing needs.</span><span class="zh">正面原画里，刘海挡住的额头可能没有上色。等到角色转头，空白就露了出来。我从画师想让角色完成的动作出发，倒推需要拆出哪些部件、补齐哪些画面。</span></p><p><span class="en">The agent tracks which layers move together and which controls drive them. It checks the project before calling native tools, previews a change, then reopens the file to check that the edit survived.</span><span class="zh">我用一张关系图记录哪些图层要一起动、分别受什么参数控制。智能体在调用原生工具前检查工程状态，先预览，再写入，保存重开后核对修改。</span></p><p><span class="en">If a head turn reveals a gap, the system can revisit the hidden artwork and the meshes bound to it. The goal is to preserve the rest of the artist’s work, including expressions that already play correctly.</span><span class="zh">如果转头时露白，就回到被遮挡的图层补画，重做受影响的网格和绑定，再回放已经调好的表情，检查局部修改有没有影响其他动作。</span></p>
       <div class="walk js-only"><h4><span class="en">Checking a head turn</span><span class="zh">转头时如何检查遮挡</span></h4><div class="step-choices" role="group" aria-label="Example · 示例"><button type="button" data-step="0" aria-pressed="true"><small>01</small> <span class="en">Inspect</span><span class="zh">查缺口</span></button><button type="button" data-step="1" aria-pressed="false"><small>02</small> <span class="en">Repair</span><span class="zh">补图层</span></button><button type="button" data-step="2" aria-pressed="false"><small>03</small> <span class="en">Replay</span><span class="zh">做回归</span></button></div><div aria-live="polite" class="steps"><p><span class="en">Scrub the head-turn control and find the first frame where the hair reveals an unpainted region.</span><span class="zh">拖动转头参数，找到刘海第一次露出未上色区域的那一帧。</span></p><p hidden><span class="en">Inspect the face layer beneath the fringe. Complete only the missing patch, then rebuild the mesh and controls that depend on it.</span><span class="zh">检查刘海下面的脸部图层，补齐露出的部分，只更新依赖这块区域的网格和绑定。</span></p><p hidden><span class="en">Reopen the native file. Repeat the head turn, then combine it with a blink and a smile to check for regressions.</span><span class="zh">重开原生工程，先单独回放转头，再叠加眨眼和微笑，查看其他表情有没有受到影响。</span></p></div></div>
-      <div class="related"><a href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+      <div class="related"><a href="#yigou" data-jump="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
     </article>
   </dialog>
-  <dialog id="motion" class="read project-note" aria-labelledby="motion-title">
+  <dialog id="motion-notes" class="read project-note" aria-labelledby="motion-title">
     <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <article>
       <div class="kicker"><span class="en">Speech and motion</span><span class="zh">语音与动作</span></div><h2 id="motion-title">ActWeave</h2>
@@ -457,10 +764,10 @@
       <h3><span class="en">One cue, different performances</span><span class="zh">同一句提示，角色怎样回应？</span></h3>
       <p><span class="en">Imagine that someone starts talking off screen. One character might turn its head. A simpler character with only eye controls can look in the same direction. Both acknowledge the speaker.</span><span class="zh">画面外有人开口时，一个角色可以转头看过去。另一个角色只有眼部控制，就用视线回应。它们的动作不同，表达的都是“我在听”。</span></p><p><span class="en">I proposed a Functional Transform Graph to describe the motion independently of the engine. Each character has a profile that records its available controls and how far they can move. A shared cue can then drive a Live2D parameter, a Spine bone or a Blender control.</span><span class="zh">我提出用功能变换图描述动作，再为每个角色记录可用的控制项和运动范围。同一个意图由此可以落到 Live2D 参数、Spine 骨骼或 Blender 控制通道上。</span></p><p><span class="en">I use native playback to check what gets lost in translation. For live dialogue, the harder question is how to let a character stop speaking, listen and respond again from its current pose.</span><span class="zh">我通过各引擎的原生回放检查映射时丢失的动作。实时对话中更难的一步，是让角色被打断后自然停下，从当前姿态转入倾听，再接着回应。</span></p>
       <div class="walk js-only"><h4><span class="en">Responding to an interruption</span><span class="zh">对话被打断时</span></h4><div class="step-choices" role="group" aria-label="Example · 示例"><button type="button" data-step="0" aria-pressed="true"><small>01</small> <span class="en">Speaking</span><span class="zh">说话</span></button><button type="button" data-step="1" aria-pressed="false"><small>02</small> <span class="en">Listening</span><span class="zh">倾听</span></button><button type="button" data-step="2" aria-pressed="false"><small>03</small> <span class="en">Resuming</span><span class="zh">接续</span></button></div><div aria-live="polite" class="steps"><p><span class="en">The character is speaking and halfway through a nod. Keep the current head angle, gaze and mouth shape available to the motion planner.</span><span class="zh">角色正在说话，点头才做到一半。记录此刻的头部角度、视线和口型，作为下一段动作的起点。</span></p><p hidden><span class="en">Another speaker cuts in. Ease out of the nod and shift the gaze toward them. An eye-only rig can use just its gaze control.</span><span class="zh">对方插话。让点头逐渐停下，视线移向说话人。只有眼部控制的角色可以只转动眼睛。</span></p><p hidden><span class="en">Continue from the listening pose. In each engine, check the transition for a sudden jump back to the neutral pose.</span><span class="zh">从倾听姿态自然接续。用各引擎回放交接的几帧，检查角色有没有突然跳回初始姿态。</span></p></div></div>
-      <div class="related"><a href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+      <div class="related"><a href="#yigou" data-jump="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
     </article>
   </dialog>
-  <dialog id="evaluation" class="read project-note" aria-labelledby="evaluation-title">
+  <dialog id="evaluation-notes" class="read project-note" aria-labelledby="evaluation-title">
     <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <article>
       <div class="kicker"><span class="en">Rig evaluation</span><span class="zh">绑定与形变评测</span></div><h2 id="evaluation-title">Live2D Bench</h2>
@@ -468,7 +775,7 @@
       <h3><span class="en">Why does a blink look wrong?</span><span class="zh">眨眼不自然，问题出在哪一帧？</span></h3>
       <p><span class="en">Two characters can look identical at rest but blink differently during a head turn. The eyelid might not follow the control, its mesh might bend in the wrong place, or the motion might simply arrive late.</span><span class="zh">两个角色在静止时几乎一样，转头眨眼时却有了差别。可能是眼皮没跟上控制参数，也可能是网格弯错了地方，或是动作慢了几帧。</span></p><p><span class="en">For our internal benchmark at YIGOU AI, I fixed the layered source artwork, control sequence and timeline. We replay the artist’s reference and a generated rig side by side, comparing appearance, mesh geometry, control response, deformation and motion.</span><span class="zh">在意构 AI 的内部评测中，我固定分层原画、控制任务和时间轴，让画师的参考工程与生成工程同步回放，逐项比较外观、网格、控制响应、形变和动态表演。</span></p><p><span class="en">Parameter readback, geometry checks and optical flow help isolate the cause. After an edit, we replay the same sequence and check adjacent motions for regressions.</span><span class="zh">结合参数读回、几何测量和光流，我可以把异常定位到具体部件和动作片段。修完后再跑一遍相同序列，检查相邻动作有没有受到影响。</span></p>
       <div class="walk js-only"><h4><span class="en">Diagnosing a late blink</span><span class="zh">眨眼慢了，查哪里</span></h4><div class="step-choices" role="group" aria-label="Example · 示例"><button type="button" data-step="0" aria-pressed="true"><small>01</small> <span class="en">Control</span><span class="zh">参数</span></button><button type="button" data-step="1" aria-pressed="false"><small>02</small> <span class="en">Geometry</span><span class="zh">网格</span></button><button type="button" data-step="2" aria-pressed="false"><small>03</small> <span class="en">Timing</span><span class="zh">时序</span></button></div><div aria-live="polite" class="steps"><p><span class="en">Compare the eyelid parameters on the same frame. If one stays flat, inspect its binding and which control owns it.</span><span class="zh">在同一帧对照两份工程的眼睑参数。若其中一方没变化，先检查绑定和参数归属。</span></p><p hidden><span class="en">If the control changes but the lid does not close, inspect how the mesh follows the eyelid contour.</span><span class="zh">如果参数变了但眼睛没闭上，查看网格顶点是否沿着眼睑轮廓移动。</span></p><p hidden><span class="en">If both poses look right in isolation, compare the timing of peak closure and replay the blink during a head turn.</span><span class="zh">如果单帧形状都正确，比较眼睑完全闭合的时刻，再把眨眼叠加到转头动作里回放。</span></p></div></div>
-      <div class="related"><a href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+      <div class="related"><a href="#yigou" data-jump="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
     </article>
   </dialog>
 </body>

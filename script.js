@@ -83,6 +83,10 @@
     e.preventDefault();
     openDialog(document.getElementById(a.dataset.open));
   }));
+  all('[data-jump]').forEach(a => a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    a.closest('dialog')?.close();
+  }));
   const papers = all('.paper');
   // Counts in Figure 4 are examples, kept independent from the cohort means.
   const exemplars = {mets:[4,10,10],men:[6,8,8],gli:[6,9,9]};
@@ -223,7 +227,7 @@
     label('.portrait','View original photo','查看完整原图');
     label('.nav-links','Main navigation','主导航');
     all('.cv').forEach(a => a.href = 'assets/Zhenye-Lou-CV' + (zh() ? '-zh' : '') + '.pdf');
-    document.title = msg('Zhenye Lou · 娄臻烨 — AI Researcher & Founder','娄臻烨 · Zhenye Lou — 人工智能研究者与创业者');
+    document.title = msg('Zhenye Lou · 娄臻烨 — Multimodal Creative Agents & AI4Health','娄臻烨 · Zhenye Lou — 多模态创作 Agent 与 AI4Health');
     showMenu(false);
     displayPhoto(photo);
     themeChanged();
