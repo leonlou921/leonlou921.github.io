@@ -38,38 +38,54 @@
     ctx.save();
     ctx.translate(left,top);
     ctx.lineCap = 'round';
-    const grad = ctx.createLinearGradient(0,0,span,0);
-    const ink = dark ? '105,151,255' : '26,80,245';
-    const stops = mobile ? [[0,.45],[.25,1],[.76,.96],[1,.75]] :
-      [[0,0],[Math.max(0,fade-.04),0],[fade,.055],[fade+.10,.94],[.78,1],[1,.95]];
-    stops.forEach(([at,alpha])=>grad.addColorStop(at,'rgba('+ink+','+alpha+')'));
-    ctx.strokeStyle=grad;
-    const steps = Math.min(260, Math.ceil(span/4));
-    const count = mobile ? 64 : 91;
-    for (let j = 0; j<count; j++) {
-      const v = j / (count - 1);
-      const k = v * 2 - 1;
-      const theta = v * PI;
-      const front = .5 + .5*cos(theta*2 + t*.53);
-      const weight = (1.16 - .46*front) * (mobile ? .87 : 1);
-      ctx.lineWidth = weight * 1.25;
-      ctx.setLineDash([.01,3.65+.97*front]);
-      ctx.lineDashOffset = -elapsed*.004 + k*18;
-      ctx.globalAlpha = .29 + .52*(1-front);
+    // A folded sheet of curves: the parameter varies along each rib.
+    // Nothing from the portrait is sampled or painted onto this canvas.
+    const start = mobile ? 0 : Math.min(.42, Math.max(.04,fade-.028));
+    const colors = dark ? ['67,131,255','93,173,255','169,145,255'] :
+                          ['60,82,240','23,107,249','112,70,229'];
+    const makeInk = rgb=>{
+      const g=ctx.createLinearGradient(0,0,span,0);
+      const color=a=>'rgba('+rgb+','+a+')';
+      g.addColorStop(0,color(mobile ? .78:0));
+      g.addColorStop(start,color(mobile ? .86:0));
+      g.addColorStop(start+.115,color(.9));
+      g.addColorStop(.64,color(.95));g.addColorStop(1,color(.86));
+      return g;
+    };
+    const hues=colors.map(makeInk);
+    const count=mobile?56:86, steps=Math.min(208,Math.ceil(span/5));
+    const phase=t*.68;
+    const bend = (u,v)=>{
+      const k=2*v-1, x=u*span;
+      const a=2*PI*(1.14*u-.05*phase)+.09*sin(phase*.9);
+      const xOffset=span*(.012*cos(5*u+phase+v*3)+.014*k*sin(a));
+      const flow=.675-u*.36+.155*sin(7.55*u+.91+sin(phase)*.49)
+                    +.03*cos(4*u+.55*t)+pos*.061*sin(2*PI*u);
+      const curve=.182*k*cos(a+.76+.24*sin(t))+.075*sin(3.9*v+6.6*u+.5*sin(phase))
+                   +.04*k*sin(13*u+t*.59);
+      return [x+xOffset,(flow+curve)*depth];
+    };
+    for(let j=0;j<count;j++){
+      const v=j/(count-1), edge=(j===0||j===count-1), rib=j%12===0;
       ctx.beginPath();
-      for (let i=0;i<=steps;i++) {
-        const u=i/steps;
-        const phase = 9.6*u + .36*sin(t*.78) + 1.14;
-        const high = sin(phase + .65*k + .1*cos(t));
-        const fold = k*.14*cos(phase + .3) + .085*sin(theta*1.68 + u*5.6 + .6*sin(t));
-        const ripple = .044 * sin(14*u + theta*1.7 + t*.47);
-        const center = .66 - .24*u + high*.146;
-        const y = (center + fold + ripple + pos*.052*sin(u*PI*1.6+theta) + .03*cos(t*.9+u*7))*depth;
-        const x = span*(u + .032*k*cos(phase + theta) + .014*cos(phase+t+theta));
-        ctx.lineTo(x,y);
+      for(let i=0;i<=steps;i++)ctx.lineTo(...bend(i/steps,v));
+      ctx.strokeStyle=hues[v<.24?2:v<.7?0:1];
+      ctx.lineWidth=edge?1.3:rib?1:.78;
+      ctx.globalAlpha=edge ? .73:rib ? .54:.13+.23*sin(v*PI);
+      ctx.stroke();
+      if(rib){
+        ctx.lineWidth=2.8;
+        ctx.setLineDash([.01,35]);ctx.lineDashOffset=-elapsed*.005;
+        ctx.globalAlpha=.84;ctx.stroke();ctx.setLineDash([]);
       }
+    }
+    ctx.strokeStyle=hues[0];ctx.lineWidth=.62;ctx.globalAlpha=.21;
+    for(let i=1;i<52;i++){
+      ctx.beginPath();
+      for(let j=0;j<12;j++)ctx.lineTo(...bend(i/52,j/11));
       ctx.stroke();
     }
+
     ctx.restore();
   }
   function frame(now) {

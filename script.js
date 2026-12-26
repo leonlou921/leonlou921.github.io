@@ -27,6 +27,7 @@
       img.alt = msg(...photos[photo]);
       if (img.getAttribute('src') !== url) img.src = url;
     });
+    all('.thumb').forEach((b, i) => b.setAttribute('aria-pressed', i === photo));
     all('.current').forEach(el => { el.textContent = number; });
     all('.progress').forEach(el => el.style.setProperty('--offset', (100 * photo) + '%'));
   }
@@ -49,6 +50,7 @@
   });
   all('.prev').forEach(el => el.onclick = () => displayPhoto(photo - 1));
   all('.next').forEach(el => el.onclick = () => displayPhoto(photo + 1));
+  all('.thumb').forEach(button => button.onclick = () => displayPhoto(Number(button.dataset.photoIndex)));
   let swipeTime = -1000;
   $('.portrait').onclick = event => {
     event.preventDefault();
@@ -82,8 +84,49 @@
     openDialog(document.getElementById(a.dataset.open));
   }));
   const papers = all('.paper');
+  // Counts in Figure 4 are examples, kept independent from the cohort means.
+  const exemplars = {mets:[4,10,10],men:[6,8,8],gli:[6,9,9]};
+  all('[data-case]').forEach(button => {
+    button.onclick = () => {
+      const key=button.dataset.case;
+      const [base,ours,total] = exemplars[key];
+      all('[data-case]').forEach(b => b.setAttribute('aria-pressed',b === button));
+      $('.panels').dataset.example=key;
+      $('[data-count=base]').textContent=base+' / '+total;
+      $('[data-count=ours]').textContent=ours+' / '+total;
+      $('[data-count=ref]').textContent=total;
+    };
+  });
+  const search = $('#search');
+  const index = papers.map(p=>({
+    p, text:[...p.querySelectorAll('.authors,.one-liner,h3,.venue,.alias')].map(el=>el.textContent).concat($('template',p).content.textContent).join(' ').toLocaleLowerCase()
+  }));
+  let previousFilter = 'selected';
+  search.addEventListener('input',()=>{
+    const q = search.value.trim().toLocaleLowerCase();
+    if(!q){filter(previousFilter);return;}
+    if(!search.dataset.searching) previousFilter=$('[data-filter][aria-pressed=true]').dataset.filter;
+    search.dataset.searching='1';
+    const tokens=q.split(/\s+/);
+    index.forEach(({p,text}) => {p.hidden=!tokens.every(word=>text.includes(word));});
+    filters.forEach(el=>el.setAttribute('aria-pressed',el.dataset.filter==='all'));
+    $('.empty').hidden=papers.some(p=>!p.hidden);
+    $('.more').hidden=true;
+  });
+  $('.empty button').onclick=()=>{ filter(previousFilter); search.focus(); };
+  all('.walk').forEach(walk => {
+    const stages = all('.steps p',walk);
+    const buttons = all('[data-step]',walk);
+    buttons.forEach(button => button.addEventListener('click',()=>{
+      buttons.forEach(b => b.setAttribute('aria-pressed',button === b));
+      stages.forEach((stage,n) => { stage.hidden = n !== Number(button.dataset.step); });
+    }));
+  });
+
   const filters = all('[data-filter]');
   function filter(by) {
+    search.value = ''; delete search.dataset.searching;
+    $('.empty').hidden = true;
     filters.forEach(el => el.setAttribute('aria-pressed', el.dataset.filter === by));
     papers.forEach(p => {
       p.hidden = !(by === 'all' || p.dataset.kind === by || (by === 'selected' && p.classList.contains('selected')));
@@ -171,6 +214,8 @@
     window.dispatchEvent(new Event('zl-state'));
   }
   function languageChanged() {
+    search.placeholder = msg('Search all papers','搜索全部论文');
+    search.setAttribute('aria-label', search.placeholder);
     label('#language', '切换到中文', 'Switch to English');
     label('.close','Close','关闭');
     label('.prev','Previous photo','上一张照片');
