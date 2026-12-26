@@ -1,362 +1,410 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Academic homepage for Zhenye Lou, a computer science researcher working on medical image analysis, segmentation, and multimodal medical AI."
-    >
-    <title>Zhenye Lou | Medical AI Researcher</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <canvas class="field-canvas" id="fieldCanvas" aria-hidden="true"></canvas>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhenye Lou · 娄臻烨 — AI Researcher &amp; Founder</title>
+  <meta name="description" content="Zhenye Lou, Red Bird MPhil student at HKUST(GZ), researcher at xLeaF Lab and founder of YIGOU AI. Digital character creation, motion and medical image analysis.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://leonlou921.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Zhenye Lou · 娄臻烨">
+  <meta property="og:description" content="AI research on editable digital characters, motion and medical image analysis. HKUST(GZ) · xLeaF Lab · YIGOU AI.">
+  <meta property="og:url" content="https://leonlou921.github.io/">
+  <meta property="og:image" content="https://leonlou921.github.io/assets/profile-01.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <script>
+    try {
+      const query = new URLSearchParams(location.search).get('lang');
+      if ((query || localStorage.getItem('zl-language')) === 'zh') document.documentElement.lang = 'zh-CN';
+      if (localStorage.getItem('zl-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+  <script defer src="field.js"></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Zhenye Lou","alternateName":"娄臻烨","url":"https://leonlou921.github.io/","image":"https://leonlou921.github.io/assets/profile-01.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"The Hong Kong University of Science and Technology (Guangzhou)"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Sichuan University"},"sameAs":["https://scholar.google.com/citations?user=UzpvUgEAAAAJ","https://github.com/leonlou921"]}
+  </script>
+  <noscript><style>.js-only, .gallery-nav, .filters, .pub-cite {display:none!important} .nav-links{display:flex!important} .project-note:target{display:block;position:relative;margin:30px auto}.project-note .close{display:none} @media(max-width:760px){.nav-links{position:static;flex-direction:row;justify-content:flex-end;gap:9px;border:0;box-shadow:none;padding:0}.nav-links a{font-size:12px;width:auto}}</style></noscript>
+</head>
 
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Zhenye Lou homepage">ZL</a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+<body id="top">
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-diag" viewBox="0 0 24 24"><path d="m4 4 16 16M5 20h15V5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.1 9.05 9.05 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6a1.8 1.8 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="i-cv" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.8-.26.8-.57v-2.2c-3.29.71-3.98-1.39-3.98-1.39-.54-1.37-1.32-1.73-1.32-1.73-1.07-.73.08-.72.08-.72 1.19.08 1.82 1.22 1.82 1.22 1.05 1.8 2.76 1.28 3.43.98.11-.76.41-1.28.75-1.57-2.62-.3-5.38-1.31-5.38-5.85 0-1.29.46-2.35 1.22-3.18-.13-.3-.53-1.5.11-3.13 0 0 1-.31 3.25 1.21a11.5 11.5 0 0 1 5.91 0c2.25-1.52 3.24-1.21 3.24-1.21.65 1.63.25 2.83.13 3.13a4.57 4.57 0 0 1 1.21 3.18c0 4.55-2.77 5.54-5.4 5.83.43.37.8 1.09.8 2.2v3.25c0 .32.22.69.81.57A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M12 1 0 10l4.6 3.5a8 8 0 0 1 14.8 0L24 10Z"/><circle cx="12" cy="16.5" r="6.5"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 14 8-14 8z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M10 20H4v-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6.5 3h11v7a5.5 5.5 0 1 1-11 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 4v5m-5 0h10"/></symbol>
+  </svg>
+  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="mark" href="#top" aria-label="Zhenye Lou · 娄臻烨">
+        <svg viewBox="0 0 54 32" width="50" height="30" aria-hidden="true">
+          <path fill="currentColor" d="M1 3h25v5L10 24h15v6H0v-5L16 9H1ZM29 3h7v21h15v6H29Z"/>
+          <path fill="var(--blue)" d="M43 3h8v8h-8z"/>
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="Navigation" id="nav">
+        <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">关于我</span></a>
+        <a href="#research"><span class="en">Projects</span><span class="zh">研究项目</span></a>
+        <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
       </nav>
-    </header>
-
-    <main id="top">
-      <section class="hero section-band">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Medical image analysis · Segmentation · Multimodal AI</p>
-          <h1>Zhenye Lou</h1>
-          <p class="hero-lede">
-            Computer science undergraduate and medical AI researcher building efficient,
-            clinically motivated systems for micro-lesion segmentation, pathology foundation
-            models, and adaptive medical image understanding.
-          </p>
-          <div class="hero-actions" aria-label="Contact links">
-            <a class="button primary" href="mailto:zhenye.lou@outlook.com">Email</a>
-            <a class="button secondary" href="#publications">View Publications</a>
-          </div>
-          <dl class="quick-facts" aria-label="Profile highlights">
-            <div>
-              <dt>Education</dt>
-              <dd>Sichuan University, B.S. Computer Science and Technology</dd>
-            </div>
-            <div>
-              <dt>Current Work</dt>
-              <dd>Research internships and collaborations across medical AI labs</dd>
-            </div>
-            <div>
-              <dt>Base</dt>
-              <dd>Chengdu, Sichuan · Hangzhou, Zhejiang</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="portrait-panel reveal" data-delay="120">
-          <div class="portrait-carousel" aria-label="Rotating portraits and research moments">
-            <img
-              class="carousel-image active image-urban"
-              src="assets/profile-01.jpg"
-              alt="Zhenye Lou in an urban evening setting"
-            >
-            <img
-              class="carousel-image image-poster"
-              src="assets/profile-02.jpg"
-              alt="Zhenye Lou presenting a research poster"
-            >
-            <img
-              class="carousel-image image-mountain"
-              src="assets/profile-03.jpg"
-              alt="Zhenye Lou in a mountain landscape"
-            >
-            <div class="carousel-dots" aria-label="Portrait selector">
-              <button class="carousel-dot active" type="button" data-slide="0" aria-label="Show urban portrait" aria-pressed="true"></button>
-              <button class="carousel-dot" type="button" data-slide="1" aria-label="Show research poster portrait" aria-pressed="false"></button>
-              <button class="carousel-dot" type="button" data-slide="2" aria-label="Show mountain portrait" aria-pressed="false"></button>
-            </div>
-          </div>
-          <div class="portrait-caption">
-            <span>Research moments</span>
-            <strong>Robust, scalable medical AI</strong>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-band compact reveal" id="research">
-        <div class="section-heading">
-          <p class="eyebrow">Research</p>
-          <h2>Building medical AI methods that connect precision, scale, and clinical use.</h2>
-        </div>
-        <div class="focus-grid">
-          <article class="focus-card">
-            <span class="focus-index">01</span>
-            <h3>Micro-lesion segmentation</h3>
-            <p>
-              Designing centroid-guided learning systems for sub-3 mm brain tumor segmentation
-              and counting in multimodal MRI.
-            </p>
-          </article>
-          <article class="focus-card">
-            <span class="focus-index">02</span>
-            <h3>Pathology foundation models</h3>
-            <p>
-              Contributing to whole-slide image representation learning pipelines that move beyond
-              patching, segmentation, and handcrafted feature extraction.
-            </p>
-          </article>
-          <article class="focus-card">
-            <span class="focus-index">03</span>
-            <h3>Adaptive segmentation</h3>
-            <p>
-              Developing parameter-efficient adaptation and automatic prompting methods for nuclei
-              segmentation across heterogeneous medical domains.
-            </p>
-          </article>
-          <article class="focus-card">
-            <span class="focus-index">04</span>
-            <h3>Multimodal clinical AI</h3>
-            <p>
-              Exploring image-text learning, retrieval workflows, and tool-augmented reasoning for
-              medical decision support.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-band reveal" id="publications">
-        <div class="section-heading split">
-          <div>
-            <p class="eyebrow">Publications and Manuscripts</p>
-            <h2>Selected work across segmentation, foundation models, and biomedical analysis.</h2>
-          </div>
-          <p class="section-note">
-            Expand entries for status, venue, and contribution context.
-          </p>
-        </div>
-
-        <div class="pub-controls" aria-label="Publication filters">
-          <button class="filter-button active" type="button" data-filter="all">All</button>
-          <button class="filter-button" type="button" data-filter="journal">Journal</button>
-          <button class="filter-button" type="button" data-filter="conference">Conference</button>
-        </div>
-
-        <div class="publication-list">
-          <details class="publication-card" data-kind="journal" open>
-            <summary>
-              <span class="pub-tag">J1 · Journal</span>
-              <span class="pub-title">
-                NuSegDG: Integration of Heterogeneous Space and Gaussian Kernel for
-                Domain-Generalized Nuclei Segmentation
-              </span>
-              <span class="pub-meta">Knowledge-Based Systems · Accepted</span>
-            </summary>
-            <p>
-              Co-first author. CAS Q1 TOP journal work on domain-generalized nuclei segmentation
-              using medical-domain adaptation and automatic prompting.
-            </p>
-            <p class="doi">DOI: 10.1016/j.knosys.2025.113641</p>
-          </details>
-
-          <details class="publication-card" data-kind="journal">
-            <summary>
-              <span class="pub-tag">J2 · Journal</span>
-              <span class="pub-title">
-                HRMedSeg: Unlocking High-resolution Medical Image Segmentation via
-                Memory-efficient Attention Modeling
-              </span>
-              <span class="pub-meta">Medical Image Analysis · Major revision submitted</span>
-            </summary>
-            <p>
-              Co-first author. High-resolution medical segmentation study focused on efficient
-              attention modeling for memory-constrained clinical imaging workloads.
-            </p>
-            <p class="doi">DOI: 10.48550/arXiv.2504.06205</p>
-          </details>
-
-          <details class="publication-card" data-kind="conference">
-            <summary>
-              <span class="pub-tag">C1 · Conference</span>
-              <span class="pub-title">
-                MicroBT: Centroid-Guided Synergistic Learning for Multi-Modal Micro Brain Tumor
-                Segmentation and Counting
-              </span>
-              <span class="pub-meta">MICCAI 2026 · Under review</span>
-            </summary>
-            <p>
-              First author. Proposes centroid-guided multi-task learning, volume-calibrated loss,
-              and size-aware curriculum optimization for micro brain tumor analysis.
-            </p>
-          </details>
-
-          <details class="publication-card" data-kind="journal">
-            <summary>
-              <span class="pub-tag">J3 · Journal</span>
-              <span class="pub-title">
-                Topological Representation Based on Wavelet Transform as a Novel Imaging
-                Biomarker for Tumor Diagnosis in Ultrasound Images
-              </span>
-              <span class="pub-meta">Computer Methods and Programs in Biomedicine · Accepted</span>
-            </summary>
-            <p>
-              Co-author. Biomedical analysis work studying topological and wavelet-based
-              representation for ultrasound tumor diagnosis.
-            </p>
-            <p class="doi">DOI: 10.1016/j.cmpb.2025.108859</p>
-          </details>
-
-          <details class="publication-card" data-kind="journal">
-            <summary>
-              <span class="pub-tag">J4 · Journal</span>
-              <span class="pub-title">
-                MambaVesselNet++: A Hybrid CNN-Mamba Architecture for Medical Image Segmentation
-              </span>
-              <span class="pub-meta">ACM TOMM · Accepted</span>
-            </summary>
-            <p>
-              Co-author. Hybrid CNN-Mamba segmentation architecture for medical image analysis.
-            </p>
-            <p class="doi">DOI: 10.1145/3757324</p>
-          </details>
-
-          <details class="publication-card" data-kind="conference">
-            <summary>
-              <span class="pub-tag">C2 · Conference</span>
-              <span class="pub-title">
-                GALOS: Generalizable Nuclei Segmentation via Lightweight Adaptation and Automatic
-                Prompting
-              </span>
-              <span class="pub-meta">CVIDL 2025 · Accepted</span>
-            </summary>
-            <p>
-              First author. Lightweight adaptation and prompting framework for generalizable nuclei
-              segmentation.
-            </p>
-          </details>
-
-          <details class="publication-card" data-kind="conference">
-            <summary>
-              <span class="pub-tag">C3 · Conference</span>
-              <span class="pub-title">
-                AA-NuSeg: A Fully Automated and Adaptive Framework for Accurate Nuclei
-                Segmentation
-              </span>
-              <span class="pub-meta">ICOMV 2025 · Accepted</span>
-            </summary>
-            <p>
-              First author. Automated adaptive framework targeting accurate nuclei segmentation
-              across biomedical image settings.
-            </p>
-          </details>
-        </div>
-      </section>
-
-      <section class="section-band reveal" id="experience">
-        <div class="section-heading">
-          <p class="eyebrow">Research Experience</p>
-          <h2>Research roles spanning large-scale pathology, brain tumor analysis, and adaptive segmentation.</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item" tabindex="0">
-            <div class="timeline-date">2025 - 2026</div>
-            <div class="timeline-body">
-              <h3>Tsinghua University</h3>
-              <p class="role">Research Intern · Prof. Gao Huang, Dr. Yulin Wang · Beijing</p>
-              <p>
-                Contributed to pathology foundation model infrastructure, including data auditing,
-                preprocessing standardization, large-scale training support, downstream benchmark
-                design, and research synthesis for whole-slide image learning.
-              </p>
-            </div>
-          </article>
-
-          <article class="timeline-item" tabindex="0">
-            <div class="timeline-date">2025 - Present</div>
-            <div class="timeline-body">
-              <h3>The Hong Kong Polytechnic University</h3>
-              <p class="role">Research Assistant · Prof. Zhen Chen · Hong Kong SAR</p>
-              <p>
-                Spearheaded MicroBT, developing centroid-guided segmentation and instance-level
-                localization for multi-modal micro brain tumor analysis on BraTS-Lighthouse 2025.
-              </p>
-            </div>
-          </article>
-
-          <article class="timeline-item" tabindex="0">
-            <div class="timeline-date">2024</div>
-            <div class="timeline-body">
-              <h3>University of Nottingham</h3>
-              <p class="role">Research Assistant · Prof. Xiangjian He · Nottingham</p>
-              <p>
-                Led parameter-efficient adaptation for medical foundation models, including
-                HS-Adapter, Gaussian-kernel prompting, and a two-stage mask decoder for nuclei
-                segmentation across public cross-domain datasets.
-              </p>
-            </div>
-          </article>
-
-          <article class="timeline-item" tabindex="0">
-            <div class="timeline-date">2025</div>
-            <div class="timeline-body">
-              <h3>Zhejiang University RealDoctor Lab</h3>
-              <p class="role">Research Intern · Prof. Jian Wu · Hangzhou</p>
-              <p>
-                Studied medical AI agents, ophthalmology foundation models, multimodal learning,
-                image-text integration, retrieval, and missing-modality pretraining.
-              </p>
-            </div>
-          </article>
-
-          <article class="timeline-item" tabindex="0">
-            <div class="timeline-date">2023 - 2024</div>
-            <div class="timeline-body">
-              <h3>West China Biomedical Big Data Center</h3>
-              <p class="role">Research Assistant · Prof. Kang Li · Chengdu</p>
-              <p>
-                Led biomedical deep learning and fusion strategy projects, contributing to
-                manuscripts on adaptive nuclei segmentation and medical image analysis.
-              </p>
-            </div>
-          </article>
-
-          <article class="timeline-item" tabindex="0">
-            <div class="timeline-date">Jul - Sep 2023</div>
-            <div class="timeline-body">
-              <h3>West China Hospital SenseTime Joint Laboratory</h3>
-              <p class="role">Research Intern · Chengdu</p>
-              <p>
-                Worked on biomedical data analysis with machine learning and explored
-                topology-driven feature extraction for ultrasound tumor diagnosis.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-band compact reveal" id="education">
-        <div class="education-grid">
-          <div class="panel-block">
-            <p class="eyebrow">Education</p>
-            <h2>Sichuan University</h2>
-            <p class="role">B.S. in Computer Science and Technology · 2022 - 2026</p>
-            <p>
-              GPA: 3.87 / 4.00. Academic training in computer science with research centered on
-              medical image computing and clinically motivated AI systems.
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer" id="contact">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2>Open to research collaboration in medical image computing.</h2>
+      <div class="tools js-only">
+        <button id="language" class="language" type="button" aria-label="切换到中文"><svg class="icon"><use href="#i-globe"/></svg><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
+        <span class="line"></span>
+        <button type="button" class="icon-button" id="theme" aria-label="Dark mode"><svg class="icon"><use href="#i-moon"/></svg></button>
+        <button type="button" class="icon-button" aria-controls="nav" aria-expanded="false" aria-label="Menu" id="menu"><svg class="icon"><use href="#i-menu"/></svg></button>
       </div>
-      <a class="footer-mail" href="mailto:zhenye.lou@outlook.com">zhenye.lou@outlook.com</a>
-    </footer>
-
-    <script src="script.js"></script>
-  </body>
+    </div>
+  </header>
+  <main id="main">
+    <section id="about" class="hero" aria-labelledby="name">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="bio">
+          <p class="kicker"><span class="signal"></span><span class="en">AI Researcher &amp; Founder</span><span class="zh">人工智能研究者 &nbsp; / &nbsp; 创业者</span></p>
+          <h1 id="name"><span class="latin">Zhenye Lou<span class="period">.</span></span><span class="han" lang="zh-CN">娄臻烨</span></h1>
+          <div class="intro-text">
+            <div class="en">
+              <p>I’m a Red Bird MPhil student at <a href="https://www.hkust-gz.edu.cn/">HKUST(GZ)</a> and a researcher at <a href="https://github.com/xie-lab-ml">xLeaF Lab</a>, advised by <a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=428">Prof. Zeke Xie</a>.</p>
+              <p>I founded <a href="#yigou" data-open="yigou">YIGOU AI</a> to build tools that turn illustrations into characters artists can rig and animate. My earlier work focused on <a href="#publications">medical image analysis</a>.</p>
+            </div>
+            <div class="zh">
+              <p>我在<a href="https://www.hkust-gz.edu.cn/">香港科技大学（广州）</a>攻读人工智能方向的 Red Bird MPhil，在 <a href="https://github.com/xie-lab-ml">xLeaF Lab</a> 做研究，导师是<a href="https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=428">谢泽柯教授</a>。</p>
+              <p>我创办了<a href="#yigou" data-open="yigou">意构 AI</a>，希望让画师把一张插画变成能继续修改、能表演的数字角色。此前，我主要研究<a href="#publications">医学影像分析</a>，尤其关注微小病灶和细胞核的分割。</p>
+            </div>
+          </div>
+          <div class="socials">
+            <a class="email" href="mailto:zhenye.lou@outlook.com"><svg class="icon"><use href="#i-mail"/></svg><span class="en">Email</span><span class="zh">邮件</span></a>
+            <a href="https://scholar.google.com/citations?user=UzpvUgEAAAAJ"><svg class="icon"><use href="#i-scholar"/></svg><span><span class="long">Google </span>Scholar</span></a>
+            <a href="https://github.com/leonlou921"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
+            <a class="cv" href="assets/Zhenye-Lou-CV.pdf"><svg class="icon"><use href="#i-cv"/></svg><span class="en">CV</span><span class="zh">简历</span><svg class="icon tiny"><use href="#i-link"/></svg></a>
+          </div>
+        </div>
+        <figure class="gallery" aria-label="Photographs · 照片" tabindex="0">
+          <a class="portrait" href="assets/profile-01.jpg" aria-haspopup="dialog">
+            <img src="assets/profile-01.jpg" alt="Zhenye Lou in the city" width="1206" height="882" fetchpriority="high">
+            <span class="zoom js-only"><svg class="icon"><use href="#i-expand"/></svg></span>
+          </a>
+          <figcaption class="gallery-nav">
+            <div class="index" aria-live="polite" aria-atomic="true"><span class="current">01</span><span class="progress"></span>03</div>
+            <div class="arrows">
+              <button type="button" class="prev icon-button" aria-label="Previous photo"><svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button type="button" class="next icon-button" aria-label="Next photo"><svg class="icon"><use href="#i-arrow"/></svg></button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+      <button class="motion-control js-only" type="button" aria-label="Pause motion"><svg class="icon"><use href="#i-pause"/></svg></button>
+    </section>
+    <section class="wrap block projects" id="research" aria-labelledby="projects-title">
+      <div class="heading">
+        <h2 id="projects-title"><svg class="icon"><use href="#i-diag"/></svg><span class="en">Selected projects</span><span class="zh">研究项目</span></h2>
+        <a class="aside-link js-only" href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon"><use href="#i-link"/></svg></a>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <a class="project-link" href="#authoring" data-open="authoring" aria-haspopup="dialog">
+            <div class="cover"><img src="assets/authoring.webp" alt="" width="1050" height="591" decoding="async"></div>
+            <h3>Prompt2Avatar<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></h3>
+          </a>
+          <p><span class="en">An agent that breaks an illustration into layers and plans how to rig them in Live2D or Spine.</span><span class="zh">让智能体拆解一张原画，规划图层、网格和绑定，目标是交付画师能继续修改的 Live2D 或 Spine 工程。</span></p>
+        </article>
+        <article class="project">
+          <a class="project-link" href="#motion" data-open="motion" aria-haspopup="dialog">
+            <div class="cover"><img src="assets/motion.webp" alt="" width="1050" height="591" decoding="async"></div>
+            <h3>ActWeave<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></h3>
+          </a>
+          <p><span class="en">Mapping the same conversational gesture to different characters in Live2D, Spine and Blender.</span><span class="zh">把倾听、回应、被打断时的动作意图，映射到 Live2D、Spine 和 Blender 中不同角色的控制项。</span></p>
+        </article>
+        <article class="project">
+          <a class="project-link" href="#evaluation" data-open="evaluation" aria-haspopup="dialog">
+            <div class="cover"><img src="assets/evaluation.webp" alt="" width="1050" height="591" decoding="async"></div>
+            <h3>Live2D Bench<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></h3>
+          </a>
+          <p><span class="en">Replaying the same motion on two rigs to trace a visible defect to a part, a control or a frame.</span><span class="zh">让作者工程和生成工程回放同一组动作，把肉眼可见的差异定位到部件、参数或具体帧。</span></p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block" id="publications" aria-labelledby="papers-title">
+      <div class="heading">
+        <h2 id="papers-title"><svg class="icon"><use href="#i-diag"/></svg><span class="en">Publications</span><span class="zh">学术论文</span></h2>
+        <a class="aside-link" href="https://scholar.google.com/citations?user=UzpvUgEAAAAJ">Google Scholar<svg class="icon"><use href="#i-link"/></svg></a>
+      </div>
+      <div class="filters" role="group" aria-label="Publications · 论文筛选">
+        <button data-filter="selected" aria-pressed="true"><span class="en">Selected</span><span class="zh">代表作</span></button>
+        <button data-filter="all" aria-pressed="false"><span class="en">All</span><span class="zh">全部</span></button>
+        <button data-filter="conference" aria-pressed="false"><span class="en">Conferences</span><span class="zh">会议</span></button>
+        <button data-filter="journal" aria-pressed="false"><span class="en">Journals</span><span class="zh">期刊</span></button>
+      </div>
+      <div class="papers">
+        <article id="micro" class="paper selected" data-kind="conference">
+          <div class="venue"><span>BMVC</span> <span class="yr">2026</span><small><span class="en">Co-first author</span><span class="zh">共同第一作者</span></small></div>
+          <div class="paper-main">
+            <h3><a href="https://bmvc2026.bmva.org/proceedings/papers/paper_00175/">MicroBT: Centroid-Guided Synergistic Learning for Multi-Modal Micro Brain Tumor Segmentation and Counting</a></h3>
+            <p class="authors"><b>Zhenye Lou</b>, Qing Xu, Stefanie Thust, Dorothee P. Auer, Zhen Chen, Wenting Duan</p>
+            <div class="paper-links"><a class="" href="https://bmvc2026.bmva.org/proceedings/papers/paper_00175/"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2611.13912">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/leonlou921/MicroBT"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <template>@inproceedings{Lou2026MicroBT,
+  title = {{MicroBT: Centroid-Guided Synergistic Learning for Multi-Modal Micro Brain Tumor Segmentation and Counting}},
+  author = {Zhenye Lou and Qing Xu and Stefanie Thust and Dorothee P. Auer and Zhen Chen and Wenting Duan},
+  booktitle = {Proceedings of the 37th British Machine Vision Conference},
+  year = {2026},
+  doi = {10.5244/C.40.41},
+  url = {https://bmvc2026.bmva.org/proceedings/papers/paper_00175/}
+}</template>
+          </div>
+        </article>
+        <article id="mets" class="paper selected" data-kind="conference">
+          <div class="venue"><span>BraTS-METS · MICCAI</span> <span class="yr">2026</span><small><span class="en">First author</span><span class="zh">第一作者</span></small></div>
+          <div class="paper-main">
+            <h3><a href="https://papers.miccai.org/miccai-2026-sat/BraTS_METS_017.html">Region-Wise Logit Fusion and Utility-Gated Refinement for Brain Metastasis Segmentation</a></h3>
+            <p class="authors"><b>Zhenye Lou</b>, Qing Xu, Wenting Duan, Zhen Chen</p>
+            <div class="paper-links"><a class="" href="https://papers.miccai.org/miccai-2026-sat/BraTS_METS_017.html"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2611.13884">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/leonlou921/COMPASS-METS"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><a class="award" href="https://franciszchen.github.io/#:~:text=We%20achieved%201st%20place%20in%20the%20MICCAI%202026%20Brain%20Tumor%20Segmentation"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><span class="en">Team MicroBT · 1st place, Task 1</span><span class="zh">MicroBT 团队 · 任务一冠军</span></a></div>
+            <template>@inproceedings{Lou2026COMPASSMETS,
+  title = {{Region-Wise Logit Fusion and Utility-Gated Refinement for Brain Metastasis Segmentation}},
+  author = {Zhenye Lou and Qing Xu and Wenting Duan and Zhen Chen},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+  year = {2026},
+  url = {https://papers.miccai.org/miccai-2026-sat/BraTS_METS_017.html}
+}</template>
+          </div>
+        </article>
+        <article id="her" class="paper selected" data-kind="journal">
+          <div class="venue"><span>Medical Image Analysis</span> <span class="yr">2026</span><small><span class="en">Online 2026 · Vol. 116, 2027</span><span class="zh">2026 年在线发表 · 2027 年第 116 卷</span></small></div>
+          <div class="paper-main">
+            <h3><a href="https://doi.org/10.1016/j.media.2026.104409">HER-Seg: Holistically efficient segmentation for high-resolution medical images</a></h3>
+            <p class="authors">Qing Xu, <b>Zhenye Lou</b>, Chenxin Li, Yue Li, Xiangjian He, Fiseha Berhanu Tesema, Rong Qu, Wenting Duan, Zhen Chen</p><p class="alias"><span class="en">Originally circulated as HRMedSeg</span><span class="zh">早期预印本名为 HRMedSeg</span></p>
+            <div class="paper-links"><a class="" href="https://doi.org/10.1016/j.media.2026.104409"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2504.06205">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/xq141839/HER-Seg"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <template>@article{Xu2027HERSeg,
+  title = {{HER-Seg: Holistically efficient segmentation for high-resolution medical images}},
+  author = {Qing Xu and Zhenye Lou and Chenxin Li and Yue Li and Xiangjian He and Fiseha Berhanu Tesema and Rong Qu and Wenting Duan and Zhen Chen},
+  journal = {Medical Image Analysis},
+  year = {2027},
+  volume = {116},
+  pages = {104409},
+  doi = {10.1016/j.media.2026.104409},
+  url = {https://doi.org/10.1016/j.media.2026.104409}
+}</template>
+          </div>
+        </article>
+        <article id="nuseg" class="paper selected" data-kind="journal">
+          <div class="venue"><span>Knowledge-Based Systems</span> <span class="yr">2025</span><small><span class="en">Co-first author</span><span class="zh">共同第一作者</span></small></div>
+          <div class="paper-main">
+            <h3><a href="https://doi.org/10.1016/j.knosys.2025.113641">NuSegDG: Integration of heterogeneous space and Gaussian kernel for domain-generalized nuclei segmentation</a></h3>
+            <p class="authors"><b>Zhenye Lou</b>, Qing Xu, Zekun Jiang, Xiangjian He, Chenxin Li, Zhen Chen, Yi Wang, Maggie M. He, Wenting Duan</p>
+            <div class="paper-links"><a class="" href="https://doi.org/10.1016/j.knosys.2025.113641"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/xq141839/NuSegDG"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <template>@article{Lou2025NuSegDG,
+  title = {{NuSegDG: Integration of heterogeneous space and Gaussian kernel for domain-generalized nuclei segmentation}},
+  author = {Zhenye Lou and Qing Xu and Zekun Jiang and Xiangjian He and Chenxin Li and Zhen Chen and Yi Wang and Maggie M. He and Wenting Duan},
+  journal = {Knowledge-Based Systems},
+  year = {2025},
+  volume = {322},
+  pages = {113641},
+  doi = {10.1016/j.knosys.2025.113641},
+  url = {https://doi.org/10.1016/j.knosys.2025.113641}
+}</template>
+          </div>
+        </article>
+        <article id="mamba" class="paper" data-kind="journal">
+          <div class="venue"><span>ACM TOMM</span> <span class="yr">2025</span><small></small></div>
+          <div class="paper-main">
+            <h3><a href="https://arxiv.org/abs/2507.19931">MambaVesselNet++: A Hybrid CNN-Mamba Architecture for Medical Image Segmentation</a></h3>
+            <p class="authors">Qing Xu, Yanming Chen, Yue Li, Ziyu Liu, <b>Zhenye Lou</b>, Yixuan Zhang, Huizhong Zheng, Xiangjian He</p>
+            <div class="paper-links"><a class="" href="https://doi.org/10.1145/3757324">ACM<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://arxiv.org/abs/2507.19931">arXiv<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a class="" href="https://github.com/CC0117/MambaVesselNet"><span class="en">Code</span><span class="zh">代码</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <template>@article{Xu2025MambaVesselNet,
+  title = {{MambaVesselNet++: A Hybrid CNN-Mamba Architecture for Medical Image Segmentation}},
+  author = {Qing Xu and Yanming Chen and Yue Li and Ziyu Liu and Zhenye Lou and Yixuan Zhang and Huizhong Zheng and Xiangjian He},
+  journal = {ACM Transactions on Multimedia Computing, Communications, and Applications},
+  year = {2025},
+  doi = {10.1145/3757324},
+  url = {https://doi.org/10.1145/3757324}
+}</template>
+          </div>
+        </article>
+        <article id="galos" class="paper" data-kind="conference">
+          <div class="venue"><span>CVIDL</span> <span class="yr">2025</span><small><span class="en">First author</span><span class="zh">第一作者</span></small></div>
+          <div class="paper-main">
+            <h3><a href="https://doi.org/10.1109/cvidl65390.2025.11085908">GALOS: Generalizable Nuclei Segmentation via Lightweight Adaptation and Automatic Prompting</a></h3>
+            <p class="authors"><b>Zhenye Lou</b>, Xinyu Chen, Haoyang Sun, Qu Wei, Kang Li</p>
+            <div class="paper-links"><a class="" href="https://doi.org/10.1109/cvidl65390.2025.11085908"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <template>@inproceedings{Lou2025GALOS,
+  title = {{GALOS: Generalizable Nuclei Segmentation via Lightweight Adaptation and Automatic Prompting}},
+  author = {Zhenye Lou and Xinyu Chen and Haoyang Sun and Qu Wei and Kang Li},
+  booktitle = {2025 6th International Conference on Computer Vision, Image and Deep Learning (CVIDL)},
+  year = {2025},
+  pages = {405--409},
+  doi = {10.1109/cvidl65390.2025.11085908},
+  url = {https://doi.org/10.1109/cvidl65390.2025.11085908}
+}</template>
+          </div>
+        </article>
+        <article id="aa" class="paper" data-kind="conference">
+          <div class="venue"><span>ICOMV</span> <span class="yr">2025</span><small><span class="en">First author</span><span class="zh">第一作者</span></small></div>
+          <div class="paper-main">
+            <h3><a href="https://doi.org/10.1117/12.3071918">AA-NuSeg: a fully automated and adaptive framework for accurate nuclei segmentation</a></h3>
+            <p class="authors"><b>Zhenye Lou</b>, Haoyang Sun, Xinyu Chen, Qu Wei, Kang Li</p>
+            <div class="paper-links"><a class="" href="https://doi.org/10.1117/12.3071918"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <template>@inproceedings{Lou2025AANuSeg,
+  title = {{AA-NuSeg: a fully automated and adaptive framework for accurate nuclei segmentation}},
+  author = {Zhenye Lou and Haoyang Sun and Xinyu Chen and Qu Wei and Kang Li},
+  booktitle = {Fourth International Conference on Optics and Machine Vision (ICOMV 2025)},
+  year = {2025},
+  doi = {10.1117/12.3071918},
+  url = {https://doi.org/10.1117/12.3071918}
+}</template>
+          </div>
+        </article>
+        <article id="ultrasound" class="paper" data-kind="journal">
+          <div class="venue"><span>Comput. Methods Programs Biomed.</span> <span class="yr">2025</span><small></small></div>
+          <div class="paper-main">
+            <h3><a href="https://doi.org/10.1016/j.cmpb.2025.108859">Topological representation based on wavelet transform as a novel imaging biomarker for tumor diagnosis in ultrasound images: A comprehensive study</a></h3>
+            <p class="authors">Qu Wei, Si Zeng, Zekun Jiang, Fashu Xu, Shuhua Shi, Wen Wen, Ziyuan Qin, <b>Zhenye Lou</b>, Kang Li</p>
+            <div class="paper-links"><a class="" href="https://doi.org/10.1016/j.cmpb.2025.108859"><span class="en">Paper</span><span class="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><button type="button" class="pub-cite">BibTeX<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+            <template>@article{Wei2025WTTDA,
+  title = {{Topological representation based on wavelet transform as a novel imaging biomarker for tumor diagnosis in ultrasound images: A comprehensive study}},
+  author = {Qu Wei and Si Zeng and Zekun Jiang and Fashu Xu and Shuhua Shi and Wen Wen and Ziyuan Qin and Zhenye Lou and Kang Li},
+  journal = {Computer Methods and Programs in Biomedicine},
+  year = {2025},
+  volume = {269},
+  pages = {108859},
+  doi = {10.1016/j.cmpb.2025.108859},
+  url = {https://doi.org/10.1016/j.cmpb.2025.108859}
+}</template>
+          </div>
+        </article>
+      </div>
+      <button class="more js-only" type="button"><span class="en">Show all publications</span><span class="zh">查看全部论文</span><svg class="icon"><use href="#i-plus"/></svg></button>
+    </section>
+    <section class="wrap block" id="experience" aria-labelledby="experience-title">
+      <div class="heading">
+        <h2 id="experience-title"><svg class="icon"><use href="#i-diag"/></svg><span class="en">Experience</span><span class="zh">教育与经历</span></h2>
+        <a class="cv aside-link" href="assets/Zhenye-Lou-CV.pdf"><span class="en">View CV</span><span class="zh">查看简历</span><svg class="icon"><use href="#i-link"/></svg></a>
+      </div>
+      <div class="positions" id="education">
+        <details class="position">
+          <summary><span class="dates">2026 –<span class="en"> Present</span><span class="zh"> 至今</span></span><span class="where"><span class="en">HKUST (Guangzhou) · xLeaF Lab</span><span class="zh">香港科技大学（广州） · xLeaF Lab</span></span><span class="job"><span class="en">Red Bird MPhil in AI · Project Researcher</span><span class="zh">Red Bird MPhil 人工智能方向 · 项目研究员</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I study AI-assisted character creation and motion with Prof. Zeke Xie. I joined in September 2026 and expect to graduate in June 2028.</span><span class="zh">2026 年 9 月加入，师从谢泽柯教授，研究数字角色创作与运动生成，预计 2028 年 6 月毕业。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates"><span class="en">Current</span><span class="zh">至今</span></span><span class="where"><span class="en">YIGOU AI</span><span class="zh">意构 AI</span></span><span class="job"><span class="en">Founder &amp; Project Lead</span><span class="zh">创始人 / 项目负责人</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I lead the design of tools for building editable character rigs and reusing them in video, livestreams and interactive experiences.</span><span class="zh">负责角色创建和实时表演工具的设计与研发，让制作团队在短片、直播和互动内容中复用同一份角色工程。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates"><span class="en">From 2025</span><span class="zh">2025 年起</span></span><span class="where"><span class="en">The Hong Kong Polytechnic University</span><span class="zh">香港理工大学</span></span><span class="job"><span class="en">Research Assistant</span><span class="zh">研究助理</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I developed MicroBT for finding and counting tiny brain tumors and worked on COMPASS-METS with Prof. Zhen Chen’s team.</span><span class="zh">研究脑肿瘤分割与计数，开发 MicroBT，并参与 BraTS-METS 比赛方案 COMPASS-METS 的研发。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates">2025 – 2026</span><span class="where"><span class="en">Tsinghua University · LEAP Lab</span><span class="zh">清华大学 · LEAP Lab</span></span><span class="job"><span class="en">Algorithm Research Intern</span><span class="zh">算法研究实习生</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I audited whole-slide pathology data, standardized preprocessing and ran experiments for survival prediction and image retrieval.</span><span class="zh">参与全切片病理基础模型研发，负责数据审核、预处理规范与实验调度，协助评测生存预测和图像检索。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates">2025</span><span class="where"><span class="en">Zhejiang University · RealDoctor Lab</span><span class="zh">浙江大学 · RealDoctor Lab</span></span><span class="job"><span class="en">Algorithm Research Intern</span><span class="zh">算法研究实习生</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I studied when clinical agents should call tools and explored retrieval between ophthalmic images and text.</span><span class="zh">研究医疗智能体如何调用工具，探索眼科图像和文本之间的跨模态检索。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates">2024</span><span class="where"><span class="en">University of Nottingham</span><span class="zh">诺丁汉大学</span></span><span class="job"><span class="en">Research Assistant</span><span class="zh">研究助理</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I adapted the Segment Anything Model to segment nuclei across different tissue types and staining conditions.</span><span class="zh">把 SAM 适配到细胞核分割任务，用单点高斯提示减少对人工标框的依赖。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates">2023 – 2024</span><span class="where"><span class="en">West China Hospital · Biomedical Big Data Center</span><span class="zh">四川大学华西医院 · 生物医学大数据中心</span></span><span class="job"><span class="en">Research Assistant</span><span class="zh">研究助理</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I worked on automated nuclei segmentation and biomedical image analysis, including GALOS and AA-NuSeg.</span><span class="zh">参与细胞核实例分割和生物医学影像分析，相关工作包括 GALOS 和 AA-NuSeg。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates">2023</span><span class="where"><span class="en">West China Hospital × SenseTime Joint Lab</span><span class="zh">四川大学华西医院 × 商汤科技联合实验室</span></span><span class="job"><span class="en">Algorithm Intern</span><span class="zh">算法实习生</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I implemented topological feature extraction for a study of ultrasound imaging biomarkers.</span><span class="zh">参与肿瘤超声影像标志物研究，实现基于拓扑数据分析的影像特征提取。</span></p>
+        </details>
+        <details class="position">
+          <summary><span class="dates">2022 – 2026</span><span class="where"><span class="en">Sichuan University</span><span class="zh">四川大学</span></span><span class="job"><span class="en">B.Eng. in Computer Science and Technology</span><span class="zh">计算机科学与技术 · 工学学士</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p><span class="en">I began working on medical image analysis during my undergraduate studies. GPA 3.87 / 4.00.</span><span class="zh">本科期间开始研究医学影像分析。GPA 3.87 / 4.00。</span></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-top">
+        <div><h2><span class="en">Get in touch</span><span class="zh">联系我</span></h2>
+          <p class="en">I’d love to hear from artists, engineers and fellow researchers.</p>
+          <p class="zh">欢迎画师、工程师和研究者来信交流，聊聊你的作品或研究。</p>
+        </div>
+        <a href="mailto:zhenye.lou@outlook.com">zhenye.lou@outlook.com <svg class="icon"><use href="#i-link"/></svg></a>
+      </div>
+      <div class="foot-bottom"><span>© 2026 Zhenye Lou</span>
+        <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="photo-dialog" aria-label="Photographs · 照片">
+    <button class="close icon-button" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="large-photo"><img alt="" src="assets/profile-01.jpg"></div>
+    <div class="gallery-nav">
+      <div class="index" aria-live="polite"><span class="current">01</span><span class="progress"></span>03</div>
+      <div class="arrows">
+        <button type="button" class="prev icon-button" aria-label="Previous photo"><svg class="icon"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="next icon-button" aria-label="Next photo"><svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="read" id="cite-dialog" aria-labelledby="cite-title">
+    <button class="close icon-button" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <h2 id="cite-title">BibTeX</h2><pre tabindex="0"></pre>
+    <button class="copy" type="button"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+  </dialog>
+  <dialog id="yigou" class="read project-note" aria-labelledby="yigou-title">
+    <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <article>
+      <div class="kicker"><span class="en">Founder &amp; Project Lead</span><span class="zh">意构 AI · 创始人 / 项目负责人</span></div><h2 id="yigou-title">YIGOU AI</h2>
+      
+      <h3><span class="en">A character artists can keep editing</span><span class="zh">让画师能一直修改同一个角色</span></h3>
+      <p><span class="en">Imagine an illustrator changes a character’s hairstyle after the first episode. How much work should it take to bring that change into a short film, a livestream and a conversation with a player?</span><span class="zh">第一集做完后，画师想给主角换个发型。短片、直播和游戏对话里都用到了这个角色，要改动多少地方？</span></p><p><span class="en">I founded YIGOU AI around that question. I design tools that keep artwork, rigging and motion controls together so that a production team can revise a character locally and reuse the asset in the next scene.</span><span class="zh">我创办意构 AI，希望制作团队能在同一份角色工程上局部改稿，把更新后的外观、绑定和动作控制带到下一场戏。</span></p><p><span class="en">My work spans three parts of the process. Prompt2Avatar plans an editable rig, ActWeave maps speech and gestures to the rig, and our internal Live2D Bench checks how the result moves against an artist’s reference.</span><span class="zh">我负责整套工具的产品与技术设计。Prompt2Avatar 规划可编辑的角色绑定，ActWeave 把语音和动作映射到角色上，内部评测工具 Live2D Bench 则对照画师的原生工程检查表演效果。</span></p>
+      <div class="related"><a href="#authoring" data-open="authoring">Prompt2Avatar<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="#motion" data-open="motion">ActWeave<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a><a href="#evaluation" data-open="evaluation">Live2D Bench<svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+    </article>
+  </dialog>
+  <dialog id="authoring" class="read project-note" aria-labelledby="authoring-title">
+    <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <article>
+      <div class="kicker"><span class="en">Editable character rigs</span><span class="zh">可编辑角色建模</span></div><h2 id="authoring-title">Prompt2Avatar</h2>
+      <figure><img src="assets/authoring.webp" alt="" width="1050" height="591" loading="lazy"><figcaption><span class="en">Concept illustration</span><span class="zh">项目概念插图</span></figcaption></figure>
+      <h3><span class="en">What happens when the character turns?</span><span class="zh">角色转头时，头发后面有什么？</span></h3>
+      <p><span class="en">A frontal drawing may leave part of the face unpainted behind a lock of hair. Turn the head and that gap becomes visible. I designed Prompt2Avatar to work back from the motion an artist wants to the parts the drawing needs.</span><span class="zh">正面原画里，刘海挡住的额头可能没有上色。等到角色转头，空白就露了出来。我从画师想让角色完成的动作出发，倒推需要拆出哪些部件、补齐哪些画面。</span></p><p><span class="en">The agent tracks which layers move together and which controls drive them. It checks the project before calling native tools, previews a change, then reopens the file to check that the edit survived.</span><span class="zh">我用一张关系图记录哪些图层要一起动、分别受什么参数控制。智能体在调用原生工具前检查工程状态，先预览，再写入，保存重开后核对修改。</span></p><p><span class="en">If a head turn reveals a gap, the system can revisit the hidden artwork and the meshes bound to it. The goal is to preserve the rest of the artist’s work, including expressions that already play correctly.</span><span class="zh">如果转头时露白，就回到被遮挡的图层补画，重做受影响的网格和绑定，再回放已经调好的表情，检查局部修改有没有影响其他动作。</span></p>
+      <div class="related"><a href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+    </article>
+  </dialog>
+  <dialog id="motion" class="read project-note" aria-labelledby="motion-title">
+    <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <article>
+      <div class="kicker"><span class="en">Speech and motion</span><span class="zh">语音与动作</span></div><h2 id="motion-title">ActWeave</h2>
+      <figure><img src="assets/motion.webp" alt="" width="1050" height="591" loading="lazy"><figcaption><span class="en">Concept illustration</span><span class="zh">项目概念插图</span></figcaption></figure>
+      <h3><span class="en">One cue, different performances</span><span class="zh">同一句提示，角色怎样回应？</span></h3>
+      <p><span class="en">Imagine that someone starts talking off screen. One character might turn its head. A simpler character with only eye controls can look in the same direction. Both acknowledge the speaker.</span><span class="zh">画面外有人开口时，一个角色可以转头看过去。另一个角色只有眼部控制，就用视线回应。它们的动作不同，表达的都是“我在听”。</span></p><p><span class="en">I proposed a Functional Transform Graph to describe the motion independently of the engine. Each character has a profile that records its available controls and how far they can move. A shared cue can then drive a Live2D parameter, a Spine bone or a Blender control.</span><span class="zh">我提出用功能变换图描述动作，再为每个角色记录可用的控制项和运动范围。同一个意图由此可以落到 Live2D 参数、Spine 骨骼或 Blender 控制通道上。</span></p><p><span class="en">I use native playback to check what gets lost in translation. For live dialogue, the harder question is how to let a character stop speaking, listen and respond again from its current pose.</span><span class="zh">我通过各引擎的原生回放检查映射时丢失的动作。实时对话中更难的一步，是让角色被打断后自然停下，从当前姿态转入倾听，再接着回应。</span></p>
+      <div class="related"><a href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+    </article>
+  </dialog>
+  <dialog id="evaluation" class="read project-note" aria-labelledby="evaluation-title">
+    <button type="button" aria-label="Close" class="close icon-button"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <article>
+      <div class="kicker"><span class="en">Rig evaluation</span><span class="zh">绑定与形变评测</span></div><h2 id="evaluation-title">Live2D Bench</h2>
+      <figure><img src="assets/evaluation.webp" alt="" width="1050" height="591" loading="lazy"><figcaption><span class="en">Concept illustration</span><span class="zh">项目概念插图</span></figcaption></figure>
+      <h3><span class="en">Why does a blink look wrong?</span><span class="zh">眨眼不自然，问题出在哪一帧？</span></h3>
+      <p><span class="en">Two characters can look identical at rest but blink differently during a head turn. The eyelid might not follow the control, its mesh might bend in the wrong place, or the motion might simply arrive late.</span><span class="zh">两个角色在静止时几乎一样，转头眨眼时却有了差别。可能是眼皮没跟上控制参数，也可能是网格弯错了地方，或是动作慢了几帧。</span></p><p><span class="en">For our internal benchmark at YIGOU AI, I fixed the layered source artwork, control sequence and timeline. We replay the artist’s reference and a generated rig side by side, comparing appearance, mesh geometry, control response, deformation and motion.</span><span class="zh">在意构 AI 的内部评测中，我固定分层原画、控制任务和时间轴，让画师的参考工程与生成工程同步回放，逐项比较外观、网格、控制响应、形变和动态表演。</span></p><p><span class="en">Parameter readback, geometry checks and optical flow help isolate the cause. After an edit, we replay the same sequence and check adjacent motions for regressions.</span><span class="zh">结合参数读回、几何测量和光流，我可以把异常定位到具体部件和动作片段。修完后再跑一遍相同序列，检查相邻动作有没有受到影响。</span></p>
+      <div class="related"><a href="#yigou" data-open="yigou"><span class="en">About YIGOU AI</span><span class="zh">关于意构 AI</span><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></a></div>
+    </article>
+  </dialog>
+</body>
 </html>

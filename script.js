@@ -1,162 +1,207 @@
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const html = document.documentElement;
+  const zh = () => html.lang === 'zh-CN';
+  const msg = (en, cn) => zh() ? cn : en;
+  const icon = (button, id) => $('use', button).setAttribute('href', '#i-' + id);
+  const save = (key, value) => { try { localStorage.setItem('zl-' + key, value); } catch {} };
+  const label = (selector, en, cn) => all(selector).forEach(el => el.setAttribute('aria-label', msg(en, cn)));
 
-const revealItems = document.querySelectorAll(".reveal");
-
-if (prefersReducedMotion) {
-  revealItems.forEach((item) => item.classList.add("visible"));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        const delay = Number(entry.target.dataset.delay || 0);
-        window.setTimeout(() => {
-          entry.target.classList.add("visible");
-        }, delay);
-        revealObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.14 }
-  );
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-}
-
-const filterButtons = document.querySelectorAll(".filter-button");
-const publicationCards = document.querySelectorAll(".publication-card");
-const carouselImages = document.querySelectorAll(".carousel-image");
-const carouselDots = document.querySelectorAll(".carousel-dot");
-let activeSlide = 0;
-let carouselTimer = null;
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-
-    filterButtons.forEach((item) => {
-      item.classList.toggle("active", item === button);
+  // Keep the originals intact. The same three URLs are used in both views.
+  const photoDialog = $('#photo-dialog');
+  const photos = [
+    ['Zhenye Lou in the city', '娄臻烨在城市露台上'],
+    ['Zhenye Lou at a research poster session', '娄臻烨在学术海报展示现场'],
+    ['Zhenye Lou in the mountains', '娄臻烨在雪山前']
+  ];
+  let photo = 0;
+  function displayPhoto(n) {
+    photo = (n + photos.length) % photos.length;
+    const number = String(photo + 1).padStart(2, '0');
+    const url = 'assets/profile-' + number + '.jpg';
+    $('.portrait').href = url;
+    all('.portrait img,.large-photo img').forEach(img => {
+      img.dataset.photo = photo;
+      img.alt = msg(...photos[photo]);
+      if (img.getAttribute('src') !== url) img.src = url;
     });
-
-    publicationCards.forEach((card) => {
-      const matches = filter === "all" || card.dataset.kind === filter;
-      card.hidden = !matches;
+    all('.current').forEach(el => { el.textContent = number; });
+    all('.progress').forEach(el => el.style.setProperty('--offset', (100 * photo) + '%'));
+  }
+  function openDialog(dialog) {
+    const current = $('dialog[open]');
+    if (current) current.close();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    $('.close',dialog).focus({preventScroll:true});
+    window.dispatchEvent(new Event('zl-state'));
+  }
+  all('dialog').forEach(dialog => {
+    $('.close',dialog).onclick = () => dialog.close();
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
     });
+    dialog.addEventListener('close', () => window.dispatchEvent(new Event('zl-state')));
   });
-});
-
-function setActiveSlide(index) {
-  activeSlide = (index + carouselImages.length) % carouselImages.length;
-
-  carouselImages.forEach((image, imageIndex) => {
-    image.classList.toggle("active", imageIndex === activeSlide);
-  });
-
-  carouselDots.forEach((dot, dotIndex) => {
-    const isActive = dotIndex === activeSlide;
-    dot.classList.toggle("active", isActive);
-    dot.setAttribute("aria-pressed", String(isActive));
-  });
-}
-
-function startCarousel() {
-  if (prefersReducedMotion || carouselImages.length < 2) return;
-
-  carouselTimer = window.setInterval(() => {
-    setActiveSlide(activeSlide + 1);
-  }, 5200);
-}
-
-carouselDots.forEach((dot) => {
-  dot.addEventListener("click", () => {
-    window.clearInterval(carouselTimer);
-    setActiveSlide(Number(dot.dataset.slide || 0));
-    startCarousel();
-  });
-});
-
-startCarousel();
-
-const canvas = document.getElementById("fieldCanvas");
-const ctx = canvas ? canvas.getContext("2d") : null;
-let width = 0;
-let height = 0;
-let points = [];
-let animationFrame = null;
-
-function resizeCanvas() {
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  width = window.innerWidth;
-  height = window.innerHeight;
-  canvas.width = Math.floor(width * pixelRatio);
-  canvas.height = Math.floor(height * pixelRatio);
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
-  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-  const count = Math.max(34, Math.min(82, Math.floor((width * height) / 22000)));
-  points = Array.from({ length: count }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    vx: (Math.random() - 0.5) * 0.22,
-    vy: (Math.random() - 0.5) * 0.22,
-    radius: 1 + Math.random() * 1.7,
-  }));
-}
-
-function drawField() {
-  ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "rgba(31, 122, 107, 0.42)";
-  ctx.strokeStyle = "rgba(31, 122, 107, 0.14)";
-  ctx.lineWidth = 1;
-
-  points.forEach((point) => {
-    point.x += point.vx;
-    point.y += point.vy;
-
-    if (point.x < -20) point.x = width + 20;
-    if (point.x > width + 20) point.x = -20;
-    if (point.y < -20) point.y = height + 20;
-    if (point.y > height + 20) point.y = -20;
-
-    ctx.beginPath();
-    ctx.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  for (let i = 0; i < points.length; i += 1) {
-    for (let j = i + 1; j < points.length; j += 1) {
-      const a = points[i];
-      const b = points[j];
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      if (distance < 132) {
-        ctx.globalAlpha = 1 - distance / 132;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
+  all('.prev').forEach(el => el.onclick = () => displayPhoto(photo - 1));
+  all('.next').forEach(el => el.onclick = () => displayPhoto(photo + 1));
+  let swipeTime = -1000;
+  $('.portrait').onclick = event => {
+    event.preventDefault();
+    if (performance.now() - swipeTime > 350) openDialog(photoDialog);
+  };
+  [$('.gallery'),photoDialog].forEach(view => {
+    view.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        displayPhoto(photo + (event.key === 'ArrowRight' ? 1 : -1));
       }
+    });
+    let start;
+    view.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+    view.addEventListener('touchend', e => {
+      if (!start || e.touches.length) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        swipeTime = performance.now();
+        displayPhoto(photo + (dx < 0 ? 1 : -1));
+      }
+      start = null;
+    }, {passive:true});
+  });
+
+  // Project notes are linkable without requiring a server-side router.
+  all('[data-open]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openDialog(document.getElementById(a.dataset.open));
+  }));
+  const papers = all('.paper');
+  const filters = all('[data-filter]');
+  function filter(by) {
+    filters.forEach(el => el.setAttribute('aria-pressed', el.dataset.filter === by));
+    papers.forEach(p => {
+      p.hidden = !(by === 'all' || p.dataset.kind === by || (by === 'selected' && p.classList.contains('selected')));
+    });
+    $('.more').hidden = by !== 'selected';
+  }
+  filters.forEach(el => { el.onclick = () => filter(el.dataset.filter); });
+  $('.more').onclick = () => {
+    const first = papers.find(p => p.hidden);
+    filter('all');
+    if (first) $('h3 a', first).focus({preventScroll:true});
+  };
+  filter('selected');
+  function directLink() {
+    const el = document.getElementById(location.hash.slice(1));
+    if (el?.classList.contains('project-note')) openDialog(el);
+    if (el?.classList.contains('paper') && el.hidden) {
+      filter('all');
+      el.scrollIntoView({block:'start',behavior:'instant'});
     }
   }
+  directLink();
+  window.addEventListener('hashchange', directLink);
+  const cite = $('#cite-dialog');
+  all('.pub-cite').forEach(button => {
+    button.onclick = () => {
+      $('pre',cite).textContent = $('template',button.closest('.paper')).content.textContent.trim();
+      $('.copy span',cite).textContent = msg('Copy BibTeX','复制 BibTeX');
+      openDialog(cite);
+    };
+  });
+  $('.copy').onclick = async () => {
+    const block = $('pre',cite);
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(block.textContent);
+      copied = true;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(block);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { copied = document.execCommand('copy'); } catch {}
+    }
+    $('.copy span',cite).textContent = copied ? msg('Copied','已复制') : msg('Selected — press Ctrl/Cmd+C','已选中，请按 Ctrl/Cmd+C 复制');
+  };
 
-  ctx.globalAlpha = 1;
-  animationFrame = window.requestAnimationFrame(drawField);
-}
-
-if (!prefersReducedMotion && canvas && ctx) {
-  resizeCanvas();
-  drawField();
-  window.addEventListener("resize", resizeCanvas);
-}
-
-window.addEventListener("pagehide", () => {
-  if (animationFrame) {
-    window.cancelAnimationFrame(animationFrame);
+  const nav = $('#nav'), menu = $('#menu');
+  function showMenu(visible) {
+    nav.classList.toggle('visible', visible);
+    menu.setAttribute('aria-expanded', visible);
+    icon(menu, visible ? 'close' : 'menu');
+    label('#menu', visible ? 'Close menu' : 'Open menu', visible ? '关闭菜单' : '打开菜单');
   }
-  if (carouselTimer) {
-    window.clearInterval(carouselTimer);
+  menu.onclick = event => {
+    showMenu(!nav.classList.contains('visible'));
+    if (!event.detail && nav.classList.contains('visible')) $('a',nav).focus();
+  };
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('visible') && !menu.contains(event.target)) showMenu(false);
+  });
+  document.addEventListener('focusin', e => {
+    if (nav.classList.contains('visible') && !e.target.closest('.mast')) showMenu(false);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('visible')) {showMenu(false);menu.focus();}
+  });
+  const links = all('a', nav);
+  let section;
+  function sectionChanged() {
+    const line = $('.mast').offsetHeight + Math.min(150, innerHeight * .2);
+    const active = links.filter(a => $(a.hash).getBoundingClientRect().top <= line).pop() || links[0];
+    if (section === active) return;
+    section = active;
+    links.forEach(a => a === active ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
   }
-});
+  window.addEventListener('scroll',sectionChanged,{passive:true});
+  window.addEventListener('resize', () => {if (innerWidth>760) showMenu(false);sectionChanged();});
+  function themeChanged() {
+    const dark = html.dataset.theme === 'dark';
+    icon($('#theme'), dark ? 'sun' : 'moon');
+    label('#theme', dark ? 'Use light theme' : 'Use dark theme', dark ? '切换浅色模式' : '切换深色模式');
+    $('meta[name="theme-color"]').content = dark ? '#0e1117' : '#ffffff';
+    window.dispatchEvent(new Event('zl-state'));
+  }
+  function languageChanged() {
+    label('#language', '切换到中文', 'Switch to English');
+    label('.close','Close','关闭');
+    label('.prev','Previous photo','上一张照片');
+    label('.next','Next photo','下一张照片');
+    label('.portrait','View original photo','查看完整原图');
+    label('.nav-links','Main navigation','主导航');
+    all('.cv').forEach(a => a.href = 'assets/Zhenye-Lou-CV' + (zh() ? '-zh' : '') + '.pdf');
+    document.title = msg('Zhenye Lou · 娄臻烨 — AI Researcher & Founder','娄臻烨 · Zhenye Lou — 人工智能研究者与创业者');
+    showMenu(false);
+    displayPhoto(photo);
+    themeChanged();
+    sectionChanged();
+  }
+  $('#theme').onclick = () => {
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('theme',html.dataset.theme);
+    themeChanged();
+  };
+  $('#language').onclick = () => {
+    const top = $('.mast').offsetHeight;
+    const anchor = all('main section,.paper:not([hidden]),.position,footer').filter(el=>el.getBoundingClientRect().top <= top + 24).pop();
+    const y = anchor?.getBoundingClientRect().top;
+    html.lang = zh() ? 'en' : 'zh-CN';
+    save('language',zh() ? 'zh' : 'en');
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang',zh() ? 'zh' : 'en');
+      history.replaceState(null,'',url);
+    } catch {}
+    languageChanged();
+    if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top - y,behavior:'instant'});
+  };
+  languageChanged();
+})();
